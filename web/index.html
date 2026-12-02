@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warframe OCR 图片识别</title>
+  <style>
+    :root {
+      --bg: #0b0c12;
+      --panel: #131520;
+      --panel-2: #1a1d2c;
+      --border: #2a2e45;
+      --accent: #a855f7;
+      --accent-soft: rgba(168, 85, 247, 0.16);
+      --accent-2: #38bdf8;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --ok: #34d399;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      background: radial-gradient(circle at top right, #1b1230 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(19, 21, 32, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--accent-soft);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+    }
+    .status-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+      display: inline-block;
+      margin-right: 6px;
+    }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      padding: 16px 24px 24px;
+      max-width: 1680px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    @media (max-width: 1050px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--panel-2);
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .btn {
+      background: #23273b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); background: #2a2f47; }
+    .btn-primary {
+      background: linear-gradient(135deg, #9333ea, #7e22ce);
+      border-color: #a855f7;
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .drop-area {
+      position: relative;
+      flex: 1;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: repeating-conic-gradient(#10121c 0% 25%, #131622 0% 50%) 50% / 20px 20px;
+      overflow: auto;
+    }
+    .drop-area.dragover {
+      outline: 2px dashed var(--accent);
+      outline-offset: -8px;
+      background: rgba(168, 85, 247, 0.08);
+    }
+    .empty-hint {
+      text-align: center;
+      color: var(--muted);
+      max-width: 420px;
+      padding: 28px;
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      background: rgba(19, 21, 32, 0.85);
+      cursor: pointer;
+    }
+    .empty-hint h3 { margin: 0 0 8px; color: var(--text); font-size: 16px; }
+    .empty-hint p { margin: 6px 0; font-size: 13px; line-height: 1.5; }
+    canvas#viewCanvas {
+      max-width: 100%;
+      max-height: 74vh;
+      border-radius: 6px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      display: none;
+      cursor: crosshair;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .param-bar {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      background: #10121b;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px 16px;
+      font-size: 12px;
+    }
+    .param-item label {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .param-item input[type=range] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+    .stats-row {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .stats-row strong { color: var(--text); }
+    .results-list {
+      flex: 1;
+      overflow-y: auto;
+      max-height: 56vh;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .res-item {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      border-radius: 8px;
+      padding: 9px 12px;
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .res-item:hover, .res-item.active {
+      border-color: var(--accent);
+      background: rgba(168, 85, 247, 0.14);
+    }
+    .res-idx {
+      width: 26px; height: 26px;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      color: #fff;
+    }
+    .res-text {
+      font-size: 14.5px;
+      font-weight: 500;
+      word-break: break-all;
+      user-select: text;
+    }
+    .res-score {
+      font-size: 12px;
+      font-family: ui-monospace, Consolas, monospace;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--ok);
+    }
+    .res-score.low {
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--warn);
+    }
+    .crop-preview-box {
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      background: #10121b;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 68px;
+    }
+    .crop-preview-box canvas {
+      max-height: 48px;
+      max-width: 260px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #000;
+    }
+    .samples-bar {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      font-size: 12px;
+    }
+    .sample-chip {
+      white-space: nowrap;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .sample-chip:hover { color: var(--text); border-color: var(--accent-2); }
+    .history-strip {
+      display: flex;
+      gap: 8px;
+      padding: 8px 16px;
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+      background: #0f111a;
+    }
+    .hist-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .hist-item.active { border-color: var(--accent); background: var(--accent-soft); }
+    .loading-mask {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 12, 18, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #d8b4fe;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <strong style="font-size: 17px;">Warframe OCR 图片识别</strong>
+      <span class="badge">RapidOCR · 训练版 tiny</span>
+    </div>
+    <div style="font-size: 12.5px; color: var(--muted);" id="healthInfo">
+      <span class="status-dot"></span>正在连接识别服务…
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">图像预览与检测框可视化</span>
+        <div class="toolbar">
+          <select id="deviceSelect" class="btn" title="推理引擎与设备">
+            <option value="rapid_onnx" selected>RapidOCR ONNX (CPU)</option>
+          </select>
+          <select id="cpuThreadsSelect" class="btn" title="CPU 线程数">
+            <option value="2">2 线程</option>
+            <option value="4" selected>4 线程</option>
+            <option value="8">8 线程</option>
+            <option value="12">12 线程</option>
+          </select>
+          <select id="limitSideSelect" class="btn" title="检测最大边长限制">
+            <option value="960">最大边 960</option>
+            <option value="1280">最大边 1280</option>
+            <option value="1920">最大边 1920</option>
+            <option value="2560" selected>最大边 2560</option>
+          </select>
+          <label class="btn" style="font-size: 12px;"><input type="checkbox" id="toggleBoxes" /> 显示全部框</label>
+          <label class="btn" style="font-size: 12px;">
+            <input type="checkbox" id="toggleLabels" style="vertical-align: middle;" />
+            画布显示文字
+          </label>
+          <label class="btn" style="font-size: 12px;">
+            <input type="checkbox" id="toggleZoomFit" checked style="vertical-align: middle;" />
+            自适应窗口
+          </label>
+          <button class="btn btn-primary" id="pickBtn">选择图片</button>
+          <button class="btn" id="rerunBtn" disabled>重新识别</button>
+          <input type="file" id="fileInput" accept="image/*" multiple hidden />
+        </div>
+      </div>
+
+      <div class="drop-area" id="dropArea">
+        <div class="loading-mask" id="loadingMask">正在识别中...</div>
+        <div class="empty-hint" id="emptyHint">
+          <h3>拖入游戏截图，立即识别</h3>
+          <p>支持 <strong>PNG / JPG / WebP</strong>，一次可拖入多张，也支持直接按 <strong>Ctrl + V</strong> 粘贴剪贴板截图。</p>
+          <p style="font-size: 12px;">支持紫卡、遗物奖励、仓库与完整游戏截图。</p>
+        </div>
+        <canvas id="viewCanvas"></canvas>
+      </div>
+
+      <div class="history-strip" id="historyStrip" style="display: none;"></div>
+
+      <div class="param-bar">
+        <div class="param-item">
+          <label><span>DB 像素阈值 (thresh)</span><span id="v_thresh">0.20</span></label>
+          <input type="range" id="p_thresh" min="0.05" max="0.60" step="0.05" value="0.20" />
+        </div>
+        <div class="param-item">
+          <label><span>框置信度 (box_thresh)</span><span id="v_box_thresh">0.40</span></label>
+          <input type="range" id="p_box_thresh" min="0.10" max="0.80" step="0.05" value="0.40" />
+        </div>
+        <div class="param-item">
+          <label><span>框外扩 (unclip_ratio)</span><span id="v_unclip">1.40</span></label>
+          <input type="range" id="p_unclip" min="1.00" max="2.20" step="0.05" value="1.40" />
+        </div>
+        <div class="param-item">
+          <label><span>识别过滤 (drop_score)</span><span id="v_drop">0.50</span></label>
+          <input type="range" id="p_drop" min="0.00" max="0.95" step="0.05" value="0.50" />
+        </div>
+      </div>
+
+      <div class="samples-bar" id="samplesBar">
+        <span style="color: var(--muted);">示例截图：</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">识别结果 (<span id="resCount">0</span> 条)</span>
+        <div class="toolbar">
+          <button class="btn" id="copyTextBtn" disabled>复制全部文本</button>
+          <button class="btn" id="copyJsonBtn" disabled>复制 JSON</button>
+        </div>
+      </div>
+
+      <div class="stats-row" id="statsRow">
+        <span>设备: <strong id="stDev">-</strong></span>
+        <span>尺寸: <strong id="stDim">-</strong></span>
+        <span>检测: <strong id="stDet">-</strong></span>
+        <span>识别: <strong id="stRec">-</strong></span>
+        <span>总耗时: <strong id="stAll">-</strong></span>
+      </div>
+
+      <div class="results-list" id="resultsList">
+        <div style="color: var(--muted); font-size: 13px; padding: 16px; text-align: center;">
+          等待上传或拖入图片...
+        </div>
+      </div>
+
+      <div class="crop-preview-box" id="cropBox">
+        <span style="color: var(--muted); font-size: 12px;">悬停或点击任意识别框/条目可查看局部切片</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const BOX_COLORS = [
+      "#a855f7", "#38bdf8", "#34d399", "#f472b6", "#fbbf24",
+      "#818cf8", "#fb7185", "#2dd4bf", "#f97316", "#c084fc"
+    ];
+
+    const dropArea = document.getElementById("dropArea");
+    const emptyHint = document.getElementById("emptyHint");
+    const fileInput = document.getElementById("fileInput");
+    const pickBtn = document.getElementById("pickBtn");
+    const rerunBtn = document.getElementById("rerunBtn");
+    const viewCanvas = document.getElementById("viewCanvas");
+    const ctx = viewCanvas.getContext("2d");
+    const loadingMask = document.getElementById("loadingMask");
+    const resultsList = document.getElementById("resultsList");
+    const resCount = document.getElementById("resCount");
+    const copyTextBtn = document.getElementById("copyTextBtn");
+    const copyJsonBtn = document.getElementById("copyJsonBtn");
+    const toggleBoxes = document.getElementById("toggleBoxes");
+    toggleBoxes.onchange = drawCanvas;
+    const toggleLabels = document.getElementById("toggleLabels");
+    const toggleZoomFit = document.getElementById("toggleZoomFit");
+    const deviceSelect = document.getElementById("deviceSelect");
+    const cpuThreadsSelect = document.getElementById("cpuThreadsSelect");
+    const limitSideSelect = document.getElementById("limitSideSelect");
+    const historyStrip = document.getElementById("historyStrip");
+    const cropBox = document.getElementById("cropBox");
+
+    const params = {
+      thresh: document.getElementById("p_thresh"),
+      box_thresh: document.getElementById("p_box_thresh"),
+      unclip: document.getElementById("p_unclip"),
+      drop: document.getElementById("p_drop"),
+    };
+
+    Object.entries(params).forEach(([k, el]) => {
+      el.addEventListener("input", () => {
+        document.getElementById("v_" + k).textContent = Number(el.value).toFixed(2);
+      });
+    });
+
+    let records = []; // { name, dataUrl, imgEl, result }
+    let currentIdx = -1;
+    let activeItemId = null;
+    let importQueue = Promise.resolve();
+
+    pickBtn.onclick = () => fileInput.click();
+    emptyHint.onclick = () => fileInput.click();
+
+    fileInput.onchange = (e) => {
+      if (e.target.files.length) handleFiles(e.target.files);
+      fileInput.value = "";
+    };
+
+    ["dragenter", "dragover"].forEach(ev => {
+      dropArea.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dropArea.classList.add("dragover");
+      });
+    });
+    ["dragleave", "drop"].forEach(ev => {
+      dropArea.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dropArea.classList.remove("dragover");
+      });
+    });
+    dropArea.addEventListener("drop", (e) => {
+      if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+    });
+
+    window.addEventListener("paste", (e) => {
+      const items = e.clipboardData?.items || [];
+      const files = [];
+      for (const it of items) {
+        if (it.type.startsWith("image/")) {
+          const f = it.getAsFile();
+          if (f) files.push(f);
+        }
+      }
+      if (files.length) handleFiles(files);
+    });
+
+    toggleLabels.onchange = drawCanvas;
+    toggleZoomFit.onchange = () => {
+      viewCanvas.style.maxHeight = toggleZoomFit.checked ? "74vh" : "none";
+      viewCanvas.style.maxWidth = toggleZoomFit.checked ? "100%" : "none";
+    };
+
+    rerunBtn.onclick = () => {
+      if (currentIdx >= 0) runOCRForRecord(currentIdx);
+    };
+
+    function syncDeviceUi() {
+      const isCpu = deviceSelect.value !== "gpu";
+      cpuThreadsSelect.disabled = !isCpu;
+      cpuThreadsSelect.style.opacity = isCpu ? "1" : "0.45";
+    }
+    deviceSelect.onchange = () => {
+      syncDeviceUi();
+      if (currentIdx >= 0) runOCRForRecord(currentIdx);
+    };
+    cpuThreadsSelect.onchange = () => {
+      if (currentIdx >= 0) runOCRForRecord(currentIdx);
+    };
+    limitSideSelect.onchange = () => {
+      if (currentIdx >= 0) runOCRForRecord(currentIdx);
+    };
+    syncDeviceUi();
+
+    function handleFiles(fileList) {
+      const files = Array.from(fileList).filter(f => f.type.startsWith("image/"));
+      importQueue = importQueue.catch(() => {}).then(async () => {
+        for (const file of files) {
+          try { await addAndRun(file.name || "clipboard.png", await readAsDataURL(file)); }
+          catch (error) { document.getElementById("healthInfo").textContent = "图片读取失败：" + error.message; }
+        }
+      });
+      return importQueue;
+    }
+
+    function readAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onload = () => resolve(fr.result);
+        fr.onerror = reject;
+        fr.readAsDataURL(file);
+      });
+    }
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    async function addAndRun(name, dataUrl) {
+      const imgEl = await loadImage(dataUrl);
+      records.push({ name, dataUrl, imgEl, result: null, requestId: 0, pending: false, error: null });
+      currentIdx = records.length - 1;
+      renderHistory();
+      await runOCRForRecord(currentIdx);
+    }
+
+    async function runOCRForRecord(idx) {
+      const rec = records[idx];
+      if (!rec) return;
+      const requestId = ++rec.requestId;
+      rec.pending = true;
+      rec.result = null;
+      rec.error = null;
+      if (idx === currentIdx) { activeItemId = null; renderCurrent(); }
+
+      try {
+        const resp = await fetch("/api/ocr", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            image: rec.dataUrl,
+            device: deviceSelect.value,
+            cpu_threads: Number(cpuThreadsSelect.value),
+            det_limit_side_len: Number(limitSideSelect.value),
+            det_db_thresh: Number(params.thresh.value),
+            det_db_box_thresh: Number(params.box_thresh.value),
+            det_db_unclip_ratio: Number(params.unclip.value),
+            drop_score: Number(params.drop.value),
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || "OCR 请求失败");
+        if (requestId !== rec.requestId) return;
+        rec.result = data;
+        if (idx === currentIdx) renderCurrent();
+      } catch (err) {
+        if (requestId === rec.requestId) rec.error = err.message;
+      } finally {
+        if (requestId === rec.requestId) { rec.pending = false; if (idx === currentIdx) renderCurrent(); }
+      }
+    }
+
+    function renderHistory() {
+      if (records.length <= 1) {
+        historyStrip.style.display = "none";
+        return;
+      }
+      historyStrip.style.display = "flex";
+      historyStrip.innerHTML = "";
+      records.forEach((r, i) => {
+        const div = document.createElement("div");
+        div.className = "hist-item" + (i === currentIdx ? " active" : "");
+        div.textContent = `${i + 1}. ${r.name}`;
+        div.onclick = () => {
+          currentIdx = i;
+          activeItemId = null;
+          renderHistory();
+          renderCurrent();
+        };
+        historyStrip.appendChild(div);
+      });
+    }
+
+    function renderCurrent() {
+      const rec = records[currentIdx];
+      if (!rec) return;
+      emptyHint.style.display = "none";
+      viewCanvas.style.display = "block";
+      rerunBtn.disabled = rec.pending;
+      loadingMask.style.display = rec.pending ? "flex" : "none";
+      cropBox.textContent = "悬停识别结果，在图片中高亮对应位置";
+      drawCanvas();
+      renderResultsList();
+    }
+
+    function drawCanvas() {
+      const rec = records[currentIdx];
+      if (!rec || !rec.imgEl) return;
+      const img = rec.imgEl;
+      viewCanvas.width = img.naturalWidth;
+      viewCanvas.height = img.naturalHeight;
+      ctx.clearRect(0, 0, viewCanvas.width, viewCanvas.height);
+      ctx.drawImage(img, 0, 0);
+
+      const items = rec.result?.items || [];
+      const scaleFactor = Math.max(1, Math.min(viewCanvas.width, viewCanvas.height) / 500);
+
+      items.forEach((item, i) => {
+        const color = BOX_COLORS[i % BOX_COLORS.length];
+        const isActive = activeItemId === item.id;
+        if (!toggleBoxes.checked && !isActive) return;
+        const pts = item.box;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+        ctx.closePath();
+
+        ctx.fillStyle = isActive ? "rgba(168, 85, 247, 0.30)" : "rgba(168, 85, 247, 0.08)";
+        ctx.fill();
+        ctx.lineWidth = (isActive ? 3.2 : 1.8) * scaleFactor;
+        ctx.strokeStyle = isActive ? "#fde047" : color;
+        ctx.stroke();
+
+        if (!isActive && !toggleLabels.checked) { ctx.restore(); return; }
+        // Tag pill
+        const tag = toggleLabels.checked ? `#${item.id} ${item.text}` : `#${item.id}`;
+        const fontSize = Math.round(12 * scaleFactor);
+        ctx.font = `600 ${fontSize}px "Segoe UI", "Microsoft YaHei", sans-serif`;
+        const tw = ctx.measureText(tag).width;
+        const padX = 5 * scaleFactor;
+        const boxH = fontSize + 6 * scaleFactor;
+        const tx = Math.max(0, Math.min(viewCanvas.width - tw - 2 * padX, pts[0][0]));
+        const ty = pts[0][1] - boxH - 2 >= 0 ? pts[0][1] - boxH - 2 : pts[2][1] + 2;
+
+        ctx.fillStyle = isActive ? "rgba(234, 179, 8, 0.92)" : "rgba(15, 17, 26, 0.85)";
+        ctx.fillRect(tx, ty, tw + 2 * padX, boxH);
+        ctx.fillStyle = isActive ? "#000" : "#f3f4f6";
+        ctx.fillText(tag, tx + padX, ty + fontSize + 1 * scaleFactor);
+        ctx.restore();
+      });
+    }
+
+    function renderResultsList() {
+      const rec = records[currentIdx];
+      const res = rec?.result;
+      if (!res) {
+        resCount.textContent = "0";
+        for (const id of ["stDev","stDim","stDet","stRec","stAll"]) document.getElementById(id).textContent = "-";
+        copyTextBtn.disabled = copyJsonBtn.disabled = true;
+        resultsList.textContent = rec?.error ? "识别出错：" + rec.error : (rec?.pending ? "正在识别，请稍候…" : "等待图片…");
+        return;
+      }
+
+      document.getElementById("stDev").textContent = res.device || "-";
+      document.getElementById("stDim").textContent = `${res.width} × ${res.height}`;
+      document.getElementById("stDet").textContent = `${res.det_ms} ms`;
+      document.getElementById("stRec").textContent = `${res.rec_ms} ms`;
+      document.getElementById("stAll").textContent = `${res.total_ms} ms`;
+      resCount.textContent = res.items.length;
+
+      copyTextBtn.disabled = res.items.length === 0;
+      copyJsonBtn.disabled = res.items.length === 0;
+
+      if (res.items.length === 0) {
+        resultsList.innerHTML = `<div style="color: var(--muted); font-size: 13px; padding: 16px; text-align: center;">未检测到文本框，可尝试调低 DB 像素阈值或框置信度。</div>`;
+        return;
+      }
+
+      resultsList.innerHTML = "";
+      res.items.forEach((item, i) => {
+        const color = BOX_COLORS[i % BOX_COLORS.length];
+        const row = document.createElement("div");
+        row.className = "res-item" + (activeItemId === item.id ? " active" : "");
+        row.dataset.id = item.id;
+
+        const badge = document.createElement("div");
+        badge.className = "res-idx";
+        badge.style.background = color;
+        badge.textContent = item.id;
+
+        const txt = document.createElement("div");
+        txt.className = "res-text";
+        txt.textContent = item.text;
+
+        const sc = document.createElement("div");
+        sc.className = "res-score" + (item.score < 0.85 ? " low" : "");
+        sc.textContent = (item.score * 100).toFixed(1) + "%";
+
+        row.append(badge, txt, sc);
+        row.onmouseenter = () => selectItem(item.id, false);
+        row.onmouseleave = () => selectItem(null, false);
+        row.onclick = () => selectItem(item.id, false);
+        row.tabIndex = 0;
+        row.onfocus = () => selectItem(item.id, false);
+        row.onblur = () => selectItem(null, false);
+        resultsList.appendChild(row);
+      });
+    }
+
+    function selectItem(id, copyText) {
+      activeItemId = id;
+      drawCanvas();
+      document.querySelectorAll(".res-item").forEach(el => {
+        el.classList.toggle("active", Number(el.dataset.id) === id);
+      });
+      const rec = records[currentIdx];
+      const item = rec?.result?.items.find(x => x.id === id);
+      if (!item) cropBox.textContent = "悬停识别结果，在图片中高亮对应位置";
+      if (item) {
+        showCropPreview(rec.imgEl, item);
+        if (copyText && navigator.clipboard) {
+          navigator.clipboard.writeText(item.text).catch(() => {});
+        }
+      }
+    }
+
+    function showCropPreview(img, item) {
+      const xs = item.box.map(p => p[0]);
+      const ys = item.box.map(p => p[1]);
+      const x1 = Math.max(0, Math.floor(Math.min(...xs)));
+      const y1 = Math.max(0, Math.floor(Math.min(...ys)));
+      const x2 = Math.min(img.naturalWidth, Math.ceil(Math.max(...xs)));
+      const y2 = Math.min(img.naturalHeight, Math.ceil(Math.max(...ys)));
+      const w = Math.max(1, x2 - x1);
+      const h = Math.max(1, y2 - y1);
+
+      cropBox.innerHTML = "";
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, x1, y1, w, h, 0, 0, w, h);
+      const info = document.createElement("div");
+      info.style.fontSize = "12.5px";
+      info.innerHTML = `<div><strong>#${item.id}</strong> ${escapeHtml(item.text)}</div><div style="color:var(--muted); margin-top:2px;">区域: [${x1}, ${y1}] → [${x2}, ${y2}] (${w}×${h}) · 置信度 ${(item.score * 100).toFixed(2)}%</div>`;
+      cropBox.append(c, info);
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    }
+
+    // Canvas click/hover hit testing
+    viewCanvas.addEventListener("mousemove", (e) => {
+      const item = hitTestCanvas(e);
+      if ((item?.id ?? null) !== activeItemId) selectItem(item?.id ?? null, false);
+    });
+
+    viewCanvas.addEventListener("mouseleave", () => selectItem(null, false));
+
+    function hitTestCanvas(e) {
+      const rec = records[currentIdx];
+      const items = rec?.result?.items;
+      if (!items?.length) return null;
+      const rect = viewCanvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (viewCanvas.width / rect.width);
+      const y = (e.clientY - rect.top) * (viewCanvas.height / rect.height);
+      for (const item of items) {
+        let inside = false;
+        for (let a = 0, b = item.box.length - 1; a < item.box.length; b = a++) {
+          const [ax, ay] = item.box[a], [bx, by] = item.box[b];
+          if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) inside = !inside;
+        }
+        if (inside) return item;
+      }
+      return null;
+    }
+
+    copyTextBtn.onclick = () => {
+      const items = records[currentIdx]?.result?.items || [];
+      const text = items.map(x => x.text).join("\n");
+      navigator.clipboard.writeText(text);
+      copyTextBtn.textContent = "已复制!";
+      setTimeout(() => copyTextBtn.textContent = "复制全部文本", 1200);
+    };
+
+    copyJsonBtn.onclick = () => {
+      const res = records[currentIdx]?.result;
+      navigator.clipboard.writeText(JSON.stringify(res, null, 2));
+      copyJsonBtn.textContent = "已复制!";
+      setTimeout(() => copyJsonBtn.textContent = "复制 JSON", 1200);
+    };
+
+    async function loadSamples() {
+      try {
+        const resp = await fetch("/api/samples");
+        const data = await resp.json();
+        const bar = document.getElementById("samplesBar");
+        (data.samples || []).forEach(name => {
+          const btn = document.createElement("span");
+          btn.className = "sample-chip";
+          btn.textContent = name;
+          btn.onclick = async () => {
+            const imgResp = await fetch("/api/sample/" + encodeURIComponent(name));
+            const blob = await imgResp.blob();
+            const dataUrl = await readAsDataURL(blob);
+            await addAndRun(name, dataUrl);
+          };
+          bar.appendChild(btn);
+        });
+      } catch {}
+    }
+
+    fetch("/api/health").then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(info => {
+      document.getElementById("healthInfo").textContent = info.trained ? "模型已就绪 · 拖入图片 / Ctrl+V 粘贴" : "模型尚未就绪";
+    }).catch(() => { document.getElementById("healthInfo").textContent = "服务未连接，请刷新重试"; });
+    loadSamples();
+  </script>
+</body>
+</html>

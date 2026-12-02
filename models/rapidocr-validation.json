@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "runtime": "RapidOCR 3.10.0 / ONNX Runtime CPU",
+  "dictionary_classes": 3499,
+  "dynamic_rec_output_shapes": {
+    "320": [
+      1,
+      40,
+      3499
+    ],
+    "480": [
+      1,
+      60,
+      3499
+    ],
+    "640": [
+      1,
+      80,
+      3499
+    ]
+  },
+  "training_runtime_vs_onnx_max_abs_error": {
+    "320": 1.9073486328125e-06,
+    "480": 2.384185791015625e-06,
+    "640": 2.1457672119140625e-06
+  },
+  "dynamic_detector_inputs_checked": [
+    [
+      1,
+      3,
+      640,
+      640
+    ],
+    [
+      1,
+      3,
+      480,
+      960
+    ]
+  ],
+  "model_smoke_only": false
+}

@@ -1,0 +1,34 @@
+{
+  "Global.use_cls": false,
+  "Global.text_score": 0.5,
+  "Global.max_side_len": 4096,
+  "Global.min_side_len": 16,
+  "Global.log_level": "warning",
+  "EngineConfig.onnxruntime.intra_op_num_threads": 4,
+  "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+  "Det.model_path": "det.onnx",
+  "Det.limit_type": "max",
+  "Det.limit_side_len": 2560,
+  "Det.mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "Det.std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "Det.thresh": 0.2,
+  "Det.box_thresh": 0.4,
+  "Det.unclip_ratio": 1.4,
+  "Det.use_dilation": false,
+  "Rec.model_path": "rec.onnx",
+  "Rec.rec_keys_path": "keys.txt",
+  "Rec.rec_img_shape": [
+    3,
+    48,
+    480
+  ],
+  "Rec.rec_batch_num": 8
+}

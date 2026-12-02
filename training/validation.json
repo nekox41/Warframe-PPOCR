@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "rec": {
+    "train": 22481,
+    "val": 1313
+  },
+  "det": {
+    "train": 2165,
+    "val": 218
+  },
+  "native_source_regions": 13548,
+  "native_lines": 21611,
+  "full_new_screenshots": 1949,
+  "new_chars": [
+    "[",
+    "]"
+  ],
+  "dictionary": 3497,
+  "max_label_length": 24,
+  "icon_samples_excluded": 9,
+  "no_exact_rec_image_leakage": true,
+  "no_new_name_group_leakage": true,
+  "native_line_polygon_counts_match": true,
+  "all_images_decoded": true
+}

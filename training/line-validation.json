@@ -1,0 +1,12 @@
+{
+  "native_row_counts": {
+    "2": 8023,
+    "1": 5505,
+    "3": 20
+  },
+  "native_font": 19,
+  "line_advance": 17.8,
+  "samples": 13548,
+  "det_line_polygons": 21611,
+  "all_rows_have_gold_pixels": true
+}

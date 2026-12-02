@@ -1,0 +1,15 @@
+{
+  "recognition": 1313,
+  "detection": 218,
+  "full_frames": 65,
+  "joint_holdout_candidates": {
+    "rewards": 33,
+    "inventory": 63
+  },
+  "seed": 20261202,
+  "indexes": {
+    "recognition.jsonl": "261f5295fb32fc2a4cbfc842c833844990fa8e3919a86d66f72cf4866c2190df",
+    "detection.jsonl": "2392485b29af22d4241e512046c8f7fc0968fddf97b0f4a541a3ac71f0341a80",
+    "full.jsonl": "45161a33ab26ed549d14fe3c2d5aac695aebdd615f8e80aba88940a784763f5d"
+  }
+}
