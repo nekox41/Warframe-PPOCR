@@ -4303,7 +4303,6 @@
 {"domain": "rewards", "image": "images/players_4/001448.png", "crop": "text-crops/players_4/001448_01.png", "text": "鲮鲤剑 Prime 刀刃", "bbox": [480, 401, 720, 430], "players": 4, "slot": 1, "region_kind": "text_block"}
 {"domain": "rewards", "image": "images/players_4/001448.png", "crop": "text-crops/players_4/001448_02.png", "text": "食人鱼 Prime 蓝图", "bbox": [723, 401, 962, 430], "players": 4, "slot": 2, "region_kind": "text_block"}
 {"domain": "rewards", "image": "images/players_4/001448.png", "crop": "text-crops/players_4/001448_03.png", "text": "帕里斯 Prime 弓弦", "bbox": [965, 401, 1205, 430], "players": 4, "slot": 3, "region_kind": "text_block"}
-{"domain": "rewards", "image": "images/players_4/001448.png", "crop": "text-crops/players_4/001448_04.png", "text": "Mesa Prime 机体 蓝图", "bbox": [1207, 401, 1447, 430], "players": 4, "slot": 4, "region_kind": "text_block"}
 {"domain": "rewards", "image": "images/players_2/001449.png", "crop": "text-crops/players_2/001449_01.png", "text": "食人鱼 Prime 蓝图", "bbox": [723, 401, 962, 430], "players": 2, "slot": 1, "region_kind": "text_block"}
 {"domain": "rewards", "image": "images/players_2/001449.png", "crop": "text-crops/players_2/001449_02.png", "text": "Valkyr Prime 机体 蓝图", "bbox": [965, 381, 1205, 430], "players": 2, "slot": 2, "region_kind": "text_block"}
 {"domain": "rewards", "image": "images/players_2/001450.png", "crop": "text-crops/players_2/001450_01.png", "text": "皇家拐刃 Prime 蓝图", "bbox": [723, 401, 962, 430], "players": 2, "slot": 1, "region_kind": "text_block"}
@@ -5055,7 +5054,6 @@
 {"domain": "inventory", "image": "images/relics/000030.png", "crop": "text-crops/relics/000030_04.png", "text": "中纪 M3 遗物 [无瑕]", "bbox": [1166, 241, 1346, 289], "group": "relics", "region_kind": "text_block"}
 {"domain": "inventory", "image": "images/relics/000030.png", "crop": "text-crops/relics/000030_05.png", "text": "中纪 N1 遗物", "bbox": [73, 883, 253, 912], "group": "relics", "region_kind": "text_block"}
 {"domain": "inventory", "image": "images/relics/000030.png", "crop": "text-crops/relics/000030_06.png", "text": "中纪 M2 遗物 [无瑕]", "bbox": [292, 241, 471, 289], "group": "relics", "region_kind": "text_block"}
-{"domain": "inventory", "image": "images/relics/000030.png", "crop": "text-crops/relics/000030_07.png", "text": "中纪 N1 遗物 [光辉]", "bbox": [510, 863, 690, 912], "group": "relics", "region_kind": "text_block"}
 {"domain": "inventory", "image": "images/relics/000030.png", "crop": "text-crops/relics/000030_08.png", "text": "中纪 M3 遗物 [优良]", "bbox": [729, 241, 909, 289], "group": "relics", "region_kind": "text_block"}
 {"domain": "inventory", "image": "images/relics/000030.png", "crop": "text-crops/relics/000030_09.png", "text": "中纪 M4 遗物 [无瑕]", "bbox": [510, 449, 690, 497], "group": "relics", "region_kind": "text_block"}
 {"domain": "inventory", "image": "images/relics/000030.png", "crop": "text-crops/relics/000030_10.png", "text": "中纪 M5 遗物", "bbox": [292, 676, 471, 704], "group": "relics", "region_kind": "text_block"}

@@ -29,12 +29,11 @@ fig, axes = plt.subplots(1, 2, figsize=(12, 5.4), facecolor="#f7f9ff")
 domains = ["riven", "rewards", "inventory"]
 labels = ["紫卡（43条）", "遗物奖励（32条）", "仓库（68条）"]
 cases = [
-    ("generic-tight", "通用 tiny · 原始裁剪", "#8ba8c9"),
-    ("warframe-tight", "本项目 · 原始裁剪", "#aa9bc5"),
-    ("warframe-context", "本项目 · 1.1 上下文", "#d49bb8"),
+    ("generic-context", "通用 PP-OCRv6 tiny", "#8ba8c9"),
+    ("warframe-context", "Warframe-PPOCR", "#d49bb8"),
 ]
 x = np.arange(3)
-width = 0.23
+width = 0.30
 for ax in axes:
     ax.set_facecolor("#f7f9ff")
     ax.spines[["top", "right"]].set_visible(False)
@@ -46,7 +45,7 @@ for i, (case, title, color) in enumerate(cases):
         100 * report["full_frame_target_accuracy"][d]["whitespace_ignored_exact"]
         for d in domains
     ]
-    bars = axes[0].bar(x + (i - 1) * width, values, width, color=color, label=title)
+    bars = axes[0].bar(x + (i - 0.5) * width, values, width, color=color, label=title)
     for bar, value in zip(bars, values):
         label = "100" if value == 100 else f"{value:.1f}"
         axes[0].text(
@@ -58,7 +57,7 @@ for i, (case, title, color) in enumerate(cases):
             fontweight="bold",
         )
     times = [report["full_frame_latency"][d]["median_ms"] for d in domains]
-    bars = axes[1].bar(x + (i - 1) * width, times, width, color=color)
+    bars = axes[1].bar(x + (i - 0.5) * width, times, width, color=color)
     for bar, value in zip(bars, times):
         axes[1].text(
             bar.get_x() + width / 2, value + 8, f"{value:.0f}", ha="center", fontsize=10

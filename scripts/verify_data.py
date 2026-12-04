@@ -15,6 +15,11 @@ def main():
     parser.add_argument("--data", type=Path, default=ROOT / "dataset/warframe")
     parser.add_argument("--decode-images", action="store_true")
     args = parser.parse_args()
+    from cleanup_dataset import BAD_REC, BAD_NATIVE, BAD_DET
+
+    for relative in BAD_REC | BAD_NATIVE | BAD_DET:
+        if (args.data / relative).exists():
+            raise ValueError("Confirmed invalid sample remains: " + relative)
     manifest = json.loads((ROOT / "datasets/manifest.json").read_text(encoding="utf8"))
     characters = set(
         (args.data / "game_20261202/game_dict.txt")

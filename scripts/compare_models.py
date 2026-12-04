@@ -23,6 +23,18 @@ def main():
     parser.add_argument("--repeats", type=int, default=3)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
+    from cleanup_dataset import BAD_BENCH
+
+    rows = [
+        json.loads(s)
+        for s in (args.data / "recognition.jsonl")
+        .read_text(encoding="utf8")
+        .splitlines()
+    ]
+    if any(r["image"] in BAD_BENCH for r in rows):
+        raise ValueError(
+            "Invalid inputs remain; run scripts/cleanup_dataset.py or download the cleaned benchmark package"
+        )
     baseline = download(ROOT / "local/upstream-tiny")
     cases = [
         ("generic-tight", baseline, 1.0),

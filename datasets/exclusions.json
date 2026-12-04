@@ -1,0 +1,23 @@
+{
+  "basis": "Manual comparison against original rendered pixels, independent of model prediction",
+  "recognition_removed": 2,
+  "detector_train_roi_removed": 2,
+  "entries": [
+    {
+      "image": "recognition/rewards/b16663fe6a3bf0dac9edb569.png",
+      "reason": "truncated_target",
+      "source_crop": "text-crops/players_4/001448_04.png",
+      "sha256": "6fc7a76d8dc6124024b706e96c0b7beea8c701294b6f9ee332fe991ebdfb8e33",
+      "action": "Removed from all active recognition indexes, physical crops and source-crop packages; corresponding contaminated detector training ROI also removed",
+      "review_evidence": "docs/review-20261204/b16663fe6a3bf0dac9edb569-native.png"
+    },
+    {
+      "image": "recognition/inventory/f16823cb354fb123fcf12685.png",
+      "reason": "occluded_by_dialogue",
+      "source_crop": "text-crops/relics/000030_07.png",
+      "sha256": "d2140f77ecddf95cf7f2b3e065e1737a6cc9c6187e2412ca84c144c74fa511d8",
+      "action": "Removed from all active recognition indexes, physical crops and source-crop packages; corresponding contaminated detector training ROI also removed",
+      "review_evidence": "docs/review-20261204/f16823cb354fb123fcf12685-native.png"
+    }
+  ]
+}

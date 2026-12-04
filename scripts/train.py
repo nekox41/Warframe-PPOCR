@@ -38,6 +38,13 @@ def main():
         index = data / variant / (args.task + "_" + split + ".txt")
         if not index.exists():
             parser.error("Run scripts/download_data.py first; missing " + str(index))
+        from cleanup_dataset import BAD_REC, BAD_DET
+
+        if any(
+            row.split("\t", 1)[0] in BAD_REC | BAD_DET
+            for row in index.read_text(encoding="utf8").splitlines()
+        ):
+            parser.error("Invalid samples remain; run scripts/cleanup_dataset.py")
         config[section]["dataset"].update(
             data_dir=str(data), label_file_list=[str(index)]
         )

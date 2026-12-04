@@ -1,41 +1,41 @@
 {
-  "release": "v0.2.0",
+  "release": "v0.2.1",
   "indexes": {
     "train": {
       "game_20261202/rec_train.txt": 22481,
-      "game_20261202/det_train.txt": 2165,
+      "game_20261202/det_train.txt": 2163,
       "game_review_20261204/rec_train.txt": 26217
     },
     "val": {
-      "game_20261202/rec_val.txt": 1313,
+      "game_20261202/rec_val.txt": 1311,
       "game_20261202/det_val.txt": 218,
-      "game_review_20261204/rec_val.txt": 1313
+      "game_review_20261204/rec_val.txt": 1311
     }
   },
   "assets": {
     "training-data.zip": {
-      "sha256": "19c992a8f434c4ca90d8a2865a30815bd2ead6e0dc6897ab6e4c684bb0aba34e",
-      "bytes": 772918773,
-      "files": 26543,
-      "url": "https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/training-data.zip"
+      "sha256": "e3724c0dbb2eab566fbcd5f60a9822592e9b4c5156fb95c8a563628b8e20eb3f",
+      "bytes": 771599329,
+      "files": 26541,
+      "url": "https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.1/training-data.zip"
     },
     "validation-data.zip": {
-      "sha256": "e97bb0c8593de9a219ccf2014c4abefa82cc5dd725b2f0d60cd102075e92e5a6",
-      "bytes": 101921951,
-      "files": 1548,
-      "url": "https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/validation-data.zip"
+      "sha256": "f59a52d3611ea8ab29e33999dee623ffe25b74b4ee44dc90e5a62e4e60c50046",
+      "bytes": 101903670,
+      "files": 1546,
+      "url": "https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.1/validation-data.zip"
     },
     "source-crops.zip": {
-      "sha256": "6784bedf9a797888ab8703edac4462616d36bf3435f34fe33d3ee3e87d5e39c5",
-      "bytes": 197872837,
-      "files": 13548,
-      "url": "https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/source-crops.zip"
+      "sha256": "ea1366a3e0b481f444ed7c4908bd87571661b204abfc4b0d09bc5fda8bc6f4ad",
+      "bytes": 197846717,
+      "files": 13546,
+      "url": "https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.1/source-crops.zip"
     },
     "training-checkpoints.zip": {
-      "sha256": "b72337a6d198a0ae3652c0afeb31c07fd99a76c5fd2174af86004f4585f7d477",
+      "sha256": "f90b187477b1c4c13d20c31f753f2f0ec3f09e37432959ff46b073b35a39169f",
       "bytes": 172459393,
       "files": 5,
-      "url": "https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/training-checkpoints.zip"
+      "url": "https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.1/training-checkpoints.zip"
     }
   },
   "scope": "Every directly referenced image in original/review rec and det indexes, exact original labels, dictionaries, provenance metadata, all native source crops, and initialization/final training weights. Full-screen benchmark frames are supplied separately by benchmark-data.zip."

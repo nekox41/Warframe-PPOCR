@@ -12,7 +12,7 @@
 
 Warframe-PPOCR 基于 **PaddleOCR 的 PP-OCRv6 tiny**，针对 Warframe 简体中文界面微调文本检测与识别模型。训练覆盖紫卡、虚空遗物奖励，以及仓库中的遗物和 Prime 部件；新增素材直接取自游戏渲染，保留金色字、透明背景和自动换行等真实细节。多行名称使用原始像素拆分或展开，不重新绘制字体。
 
-使用 RTX 5060 分别进行 **25 轮识别微调、35 轮检测微调**，并针对识别裁剪边界做回归修复。最终两个 FP32 ONNX 文件合计 **4.92 MiB**，可通过 RapidOCR 在 CPU 上运行。在相同的 1,313 条验证文字上，忽略空白后的整条匹配率由通用 tiny 的 **93.45%** 提升至 **99.85%**。下面同时提供原始裁剪和当前网页方案的完整截图结果，方便区分训练与推理设置的影响。
+使用 RTX 5060 分别进行 **25 轮识别微调、35 轮检测微调**，并针对识别裁剪边界做回归修复。最终两个 FP32 ONNX 文件合计 **4.92 MiB**，可通过 RapidOCR 在 CPU 上运行。在相同的 1,311 条验证文字上，忽略空白后的整条匹配率由通用 tiny 的 **93.59%** 提升至 **100.00%**。下面同时提供原始裁剪和当前网页方案的完整截图结果，方便区分训练与推理设置的影响。
 
 ## 快速启动
 
@@ -66,52 +66,54 @@ python web/server.py
 
 测试环境：**Ryzen 5 5500X3D · Windows 11 · ONNX Runtime 1.32.0 · FP32 · CPU 4 线程**。统一检测最大边长 2560、识别输入 `[3,48,480]`、阈值与图片，单请求顺序运行。四组原始输出全部公开，未用训练 FPS 换算推理延时。
 
-### 文字识别：相同的 1313 条验证裁剪
+### 文字识别：相同的 1311 条验证裁剪
 
 | 模型 | 整条匹配（忽略空白） | 字符错误率（忽略空白，越低越好） | 严格整条匹配 | 单条识别中位延时 |
 | --- | ---: | ---: | ---: | ---: |
-| 通用 PP-OCRv6 tiny | 1227/1313 · **93.45%** | 0.72% | 6.63% | 3.54 ms |
-| Warframe-PPOCR | 1311/1313 · **99.85%** | 0.02% | 99.54% | 2.93 ms |
+| 通用 PP-OCRv6 tiny | 1227/1311 · **93.59%** | 0.6968% | 6.64% | 3.31 ms |
+| Warframe-PPOCR | 1311/1311 · **100.00%** | 0.0000% | 99.69% | 2.85 ms |
 
 通用模型经常省略 `Prime` 与中文之间的空格，因此严格匹配与去空白匹配差距较大。这里把两者一起公开；**主指标对两个模型应用相同的去空白规则**，保留大小写、数字和标点，不使用物品词典纠错。
 
 ### 完整截图：检测 → 裁剪 → 识别
 
-输入 65 张原图，统计已标注的 43 条紫卡文字、32 个奖励名称、68 个仓库名称。两列“原始裁剪”使用相同参数，可直接观察权重差异；最后一列是当前网页采用的边界修复方案。
+输入 65 张原图，统计已标注的 43 条紫卡文字、32 个奖励名称、68 个仓库名称。主表对两个模型都使用同一套 1.1 倍识别上下文参数；默认检测框裁剪的消融对照移至 [附录](docs/COMPARISON.md)，与已经移除的两条损坏识别样本分别记录。
 
-| 场景 | 通用 tiny · 原始裁剪 | 本项目 · 原始裁剪 | 本项目 · 1.1 上下文 |
-| --- | ---: | ---: | ---: |
-| 紫卡 | 40/43 · 93.02% | 41/43 · 95.35% | 43/43 · 100.00% |
-| 遗物奖励 | 29/32 · 90.62% | 32/32 · 100.00% | 32/32 · 100.00% |
-| 仓库 | 49/68 · 72.06% | 66/68 · 97.06% | 68/68 · 100.00% |
+| 场景 | 通用 PP-OCRv6 tiny | Warframe-PPOCR |
+| --- | ---: | ---: |
+| 紫卡 | 39/43 · 90.70% | 43/43 · 100.00% |
+| 遗物奖励 | 31/32 · 96.88% | 32/32 · 100.00% |
+| 仓库 | 49/68 · 72.06% | 68/68 · 100.00% |
 
-<p align="center"><img src="docs/assets/comparison.svg" alt="通用 PP-OCRv6 tiny 与 Warframe-PPOCR 的准确率和延时对照" width="100%" /></p>
+<p align="center"><img src="docs/assets/comparison.svg" alt="清理数据后的通用 tiny 与本项目对照" width="100%" /></p>
 
 ### 完整管线延时：中位数 / P95
 
-每张完整图重复 3 次，共 195 次请求 / 方案。计时从内存中的图片进入 OCR 开始，到结果返回结束，不包含磁盘解码、HTTP 上传和网页绘制。
+每张完整图重复 3 次，共 195 次请求 / 方案。计时从内存图片进入 OCR 到结果返回，不包含磁盘解码、HTTP 上传和网页绘制。
 
-| 场景 | 通用 tiny · 原始裁剪 | 本项目 · 原始裁剪 | 本项目 · 1.1 上下文 |
-| --- | ---: | ---: | ---: |
-| 紫卡 | 55.0 / 64.9 ms | 70.1 / 75.7 ms | 55.4 / 73.4 ms |
-| 遗物奖励 | 528.6 / 575.6 ms | 511.4 / 556.7 ms | 517.1 / 567.8 ms |
-| 仓库 | 521.2 / 590.3 ms | 487.7 / 578.5 ms | 496.6 / 582.9 ms |
+| 场景 | 通用 PP-OCRv6 tiny | Warframe-PPOCR |
+| --- | ---: | ---: |
+| 紫卡 | 54.1 / 58.0 ms | 51.9 / 72.0 ms |
+| 遗物奖励 | 506.0 / 547.8 ms | 493.0 / 549.0 ms |
+| 仓库 | 486.3 / 549.3 ms | 462.9 / 541.0 ms |
 
-**这些是验证集结果，包含用于选优和调参的已见样本，不是独立盲测。** 完整图只评估已标注目标，不代表整屏 HUD；5 张紫卡和 32 个奖励目标也不足以保证其他画面全部正确。旧裁剪中发现的截字、字幕遮挡以及检测几何标注问题均保留并记录，未偷偷删除难例。完整方法、通用模型的 1.1 上下文结果和检测指标见 [对照评测说明](docs/COMPARISON.md)，问题核验见 [数据报告](docs/DATA_REVIEW.md)。
+已确认的两条截字/遮挡识别样本及其对应检测训练ROI已从实际文件、标签和发布包中移除，两个模型使用同一份清理后的数据。排除清单见 [exclusions.json](datasets/exclusions.json)，原始取证图见 [核验报告](docs/DATA_REVIEW.md)。
+
+**这些是已见验证集结果。** 识别的100%指1311条有效文字在去空白后全部匹配；完整图只评估标注目标，不代表整屏HUD或所有游戏画面。检测几何标注尚未全部逐框修订，现有F1仅作附录参考。
 
 ## 模型与数据集
 
-小型模型和脚本直接放在 Git 中，完整训练 / 验证图片通过 [v0.2.0 Release](https://github.com/nekox41/Warframe-PPOCR/releases/tag/v0.2.0) 分发。每个数据包都有 SHA256；训练与验证包还包含逐文件校验索引。
+小型模型和脚本直接放在 Git 中，完整训练 / 验证图片通过 [v0.2.1 Release](https://github.com/nekox41/Warframe-PPOCR/releases/tag/v0.2.1) 分发。每个数据包都有 SHA256；训练与验证包还包含逐文件校验索引。
 
 | 下载 | 内容 |
 | --- | --- |
-| [正式 ONNX 模型](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/warframe-ppocr-tiny-onnx.zip) | 检测 + 识别 + 3497 字字典 + 元数据；与仓库 `models/` 一致 |
-| [通用 tiny 对照模型](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/generic-ppocrv6-tiny-onnx.zip) | 上游原始 FP32 ONNX、原始字典与来源 SHA256 |
-| [完整训练数据](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/training-data.zip) | 原版识别 22481 条、检测 2165 张；复核版识别 26217 条所引用的全部图片与标签 |
-| [完整验证数据](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/validation-data.zip) | 识别 1313 条、检测 218 张，含标签与字典 |
-| [原生文字块来源](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/source-crops.zip) | 13548 个原生文字块，供核验拆行、裁剪和遮挡 |
-| [完整图评测数据](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/benchmark-data.zip) | 1313 条识别裁剪、218 张检测图、65 张完整截图及目标索引 |
-| [训练检查点](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/training-checkpoints.zip) | 初始化权重、正式训练的 rec/det best、六轮实验候选 rec best |
+| [正式 ONNX 模型](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.1/warframe-ppocr-tiny-onnx.zip) | 检测 + 识别 + 3497 字字典 + 元数据；与仓库 `models/` 一致 |
+| [通用 tiny 对照模型](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.1/generic-ppocrv6-tiny-onnx.zip) | 上游原始 FP32 ONNX、原始字典与来源 SHA256 |
+| [完整训练数据](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.1/training-data.zip) | 清理后识别 22481 条、检测 2163 张；复核版识别 26217 条所引用的全部图片与标签 |
+| [完整验证数据](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.1/validation-data.zip) | 识别 1311 条、检测 218 张，含标签与字典 |
+| [原生文字块来源](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.1/source-crops.zip) | 13546 个原生文字块，供核验拆行、裁剪和遮挡 |
+| [完整图评测数据](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.1/benchmark-data.zip) | 1311 条识别裁剪、218 张检测图、65 张完整截图及目标索引 |
+| [训练检查点](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.1/training-checkpoints.zip) | 初始化权重、正式训练的 rec/det best、六轮实验候选 rec best |
 | [数据清单](datasets/manifest.json) | 文件数量、标签索引数量、下载地址与 SHA256 |
 
 下载训练、验证与检查点：
@@ -121,11 +123,11 @@ python scripts/download_data.py
 python scripts/verify_data.py --decode-images
 ```
 
-也可以只下载验证包：`python scripts/download_data.py --groups validation`。`--all` 会加上原生文字块与完整图评测包。已有本地文件如果与发布版本不一致，下载器会停止，避免覆盖修改。
+也可以只下载验证包：`python scripts/download_data.py --groups validation`。`--all` 会加上原生文字块与完整图评测包。从旧数据包升级时先运行 `python scripts/cleanup_dataset.py` 清除已确认问题项及更新索引。已有其他本地文件如果与发布版本不一致，下载器会停止，避免覆盖修改。
 
 ## 训练与复现
 
-训练标签保留两套：正式模型使用原版 **22481 / 1313** 识别样本与 **2165 / 218** 检测图片；复核实验隔离 124 条质量候选，增补 3860 条真实单行，形成 **26217 / 1313** 识别划分。六轮候选未优于“正式权重 + 裁剪修复”，因此单独提供，不替换正式模型。
+当前可下载的训练标签保留两套：清理版 **22481 / 1311** 识别样本与 **2163 / 218** 检测图片；复核实验隔离 124 条质量候选，增补 3860 条真实单行，形成 **26217 / 1311** 识别划分。六轮候选未优于“正式权重 + 裁剪修复”，因此单独提供。正式权重的历史训练曾使用2165张检测图；本次仅清理数据和重测，不更换模型权重。
 
 新识别数据按去空白名称分组，检测图按连续 8 帧分组；旧紫卡划分保留。紫卡包含已有真实与合成训练样本，新增奖励和仓库来自游戏原生渲染。具体处理、配置、PaddleOCR 版本和 GPU 环境见 [训练说明](training/README.md)。
 

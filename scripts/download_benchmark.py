@@ -4,7 +4,7 @@ import hashlib, urllib.request, zipfile, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/"
+BASE = "https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.1/"
 expected = (
     urllib.request.urlopen(BASE + "benchmark-data.zip.sha256")
     .read()
@@ -24,4 +24,11 @@ with tempfile.TemporaryDirectory() as temp:
                 "benchmark-data/"
             ), name
         z.extractall(ROOT)
+from cleanup_dataset import BAD_BENCH
+
+for relative in BAD_BENCH:
+    obsolete = (ROOT / "benchmark-data" / relative).resolve()
+    if not obsolete.is_relative_to((ROOT / "benchmark-data").resolve()):
+        raise ValueError(relative)
+    obsolete.unlink(missing_ok=True)
 print("Verified benchmark data available at", ROOT / "benchmark-data")

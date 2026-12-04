@@ -202,6 +202,12 @@ def main():
     args = p.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     recognition = read(args.data / "recognition.jsonl")
+    from cleanup_dataset import BAD_BENCH
+
+    if any(row["image"] in BAD_BENCH for row in recognition):
+        raise ValueError(
+            "Known invalid benchmark inputs remain; run scripts/cleanup_dataset.py"
+        )
     detection = read(args.data / "detection.jsonl")
     full = read(args.data / "full.jsonl")
     start = time.perf_counter()

@@ -51,6 +51,13 @@ def plan(paddle):
         for path in paths:
             if not path.is_file():
                 raise FileNotFoundError(path)
+        from cleanup_dataset import BAD_REC, BAD_DET, BAD_NATIVE
+
+        forbidden = {base / p for p in BAD_REC | BAD_DET | BAD_NATIVE}
+        if paths & forbidden or any(p.exists() for p in forbidden):
+            raise ValueError(
+                "Confirmed invalid samples still present; run cleanup_dataset.py first"
+            )
         entries = {
             path: "dataset/warframe/" + path.relative_to(base).as_posix()
             for path in sorted(paths | set(metadata))
@@ -78,7 +85,7 @@ def plan(paddle):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--paddle-root", type=Path, required=True)
-    parser.add_argument("--output", type=Path, default=ROOT / "local/release-v0.2.0")
+    parser.add_argument("--output", type=Path, default=ROOT / "local/release-v0.2.1")
     parser.add_argument("--plan-only", action="store_true")
     parser.add_argument("--wait-for-comparison", action="store_true")
     args = parser.parse_args()
@@ -114,7 +121,7 @@ def main():
         return
     args.output.mkdir(parents=True, exist_ok=True)
     manifest = {
-        "release": "v0.2.0",
+        "release": "v0.2.1",
         "indexes": counts,
         "assets": {},
         "scope": "Every directly referenced image in original/review rec and det indexes, exact original labels, dictionaries, provenance metadata, all native source crops, and initialization/final training weights. Full-screen benchmark frames are supplied separately by benchmark-data.zip.",
@@ -145,7 +152,7 @@ def main():
             "sha256": digest,
             "bytes": archive.stat().st_size,
             "files": len(entries),
-            "url": "https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/"
+            "url": "https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.1/"
             + name,
         }
         print(name, archive.stat().st_size, digest, flush=True)
