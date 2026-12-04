@@ -1,0 +1,222 @@
+{
+  "timestamp": "2026-12-04T11:39:08.699776+08:00",
+  "seed": 20261202,
+  "runtime": {
+    "python": "3.13.1",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD Ryzen 5 5500X3D 6-Core Processor",
+    "onnxruntime": "1.32.0",
+    "rapidocr": "3.10.0",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "intra_op_threads": 4,
+    "inter_op_threads": 1,
+    "model_precision": "FP32",
+    "rec_image_shape": [
+      3,
+      48,
+      480
+    ],
+    "det_max_side": 2560,
+    "det_thresh": 0.2,
+    "box_thresh": 0.4,
+    "unclip_ratio": 1.4,
+    "text_score": 0.5,
+    "recognition_crop_scale": 1.0
+  },
+  "models": {
+    "det.onnx": "7104c7f5ba36f51d73e3a2bb1e19d22bb8b8fe8756e7f9db17618e64d85a0494",
+    "rec.onnx": "908087b1d49ba656eed2361dee5e4bcb6bfa835d1d58c693517c99295b0b3817",
+    "keys.txt": "4a397ac2c0e82fb33cbae6932d0d7b295c6e41a43049c0280b32e553dddb40fd"
+  },
+  "cold_start_and_first_frame_ms": 907.8310999993846,
+  "recognition": {
+    "riven": {
+      "n": 41,
+      "strict_correct": 41,
+      "strict_exact": 1.0,
+      "whitespace_ignored_correct": 41,
+      "whitespace_ignored_exact": 1.0,
+      "character_error_rate": 0.0,
+      "whitespace_ignored_cer": 0.0,
+      "latency": {
+        "n": 41,
+        "mean_ms": 2.896943902314666,
+        "median_ms": 2.7191000008315314,
+        "p95_ms": 4.045699999551289,
+        "min_ms": 2.4841000013111625,
+        "max_ms": 4.074700000273879
+      }
+    },
+    "rewards": {
+      "n": 394,
+      "strict_correct": 393,
+      "strict_exact": 0.9974619289340102,
+      "whitespace_ignored_correct": 393,
+      "whitespace_ignored_exact": 0.9974619289340102,
+      "character_error_rate": 0.00018590816136828406,
+      "whitespace_ignored_cer": 0.00022163120567375886,
+      "latency": {
+        "n": 394,
+        "mean_ms": 3.1721852791343013,
+        "median_ms": 2.9042999994999263,
+        "p95_ms": 4.420645000482182,
+        "min_ms": 2.510899999833782,
+        "max_ms": 7.09879999885743
+      }
+    },
+    "inventory": {
+      "n": 878,
+      "strict_correct": 872,
+      "strict_exact": 0.9931662870159453,
+      "whitespace_ignored_correct": 877,
+      "whitespace_ignored_exact": 0.9988610478359908,
+      "character_error_rate": 0.0005595970900951316,
+      "whitespace_ignored_cer": 0.00011844131232974062,
+      "latency": {
+        "n": 878,
+        "mean_ms": 2.997077220951763,
+        "median_ms": 2.8408999996827333,
+        "p95_ms": 4.111190000639908,
+        "min_ms": 2.491699999154662,
+        "max_ms": 5.440400000225054
+      }
+    },
+    "all": {
+      "n": 1313,
+      "strict_correct": 1306,
+      "strict_exact": 0.9946686976389947,
+      "whitespace_ignored_correct": 1311,
+      "whitespace_ignored_exact": 0.9984767707539984,
+      "character_error_rate": 0.00042688132699109647,
+      "whitespace_ignored_cer": 0.00015121729925903524,
+      "latency": {
+        "n": 1313,
+        "mean_ms": 3.046496191903628,
+        "median_ms": 2.8454000002966495,
+        "p95_ms": 4.164239999954589,
+        "min_ms": 2.4841000013111625,
+        "max_ms": 7.09879999885743
+      }
+    }
+  },
+  "detection": {
+    "rewards": {
+      "precision": 0.9597806215722121,
+      "recall": 0.9597806215722121,
+      "hmean": 0.9597806215722121,
+      "images": 143,
+      "latency": {
+        "n": 143,
+        "mean_ms": 7.334468531413362,
+        "median_ms": 7.453800000803312,
+        "p95_ms": 10.657379999975092,
+        "min_ms": 2.850599999874248,
+        "max_ms": 14.915600000676932
+      }
+    },
+    "inventory": {
+      "precision": 0.9695787831513261,
+      "recall": 0.9924151696606787,
+      "hmean": 0.9808640757545867,
+      "images": 70,
+      "latency": {
+        "n": 70,
+        "mean_ms": 69.75316714267267,
+        "median_ms": 73.05340000038996,
+        "p95_ms": 90.82317999909719,
+        "min_ms": 12.444299998605857,
+        "max_ms": 130.19379999968805
+      }
+    },
+    "riven": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "hmean": 1.0,
+      "images": 5,
+      "latency": {
+        "n": 5,
+        "mean_ms": 19.259720000627567,
+        "median_ms": 17.316700001174468,
+        "p95_ms": 24.873060000754776,
+        "min_ms": 17.00180000079854,
+        "max_ms": 26.55840000079479
+      }
+    },
+    "all": {
+      "precision": 0.9682942295497781,
+      "recall": 0.9867528271405492,
+      "hmean": 0.9774363898223716,
+      "images": 218
+    }
+  },
+  "full_frame_target_accuracy": {
+    "riven": {
+      "n": 43,
+      "strict_correct": 41,
+      "strict_exact": 0.9534883720930233,
+      "whitespace_ignored_correct": 41,
+      "whitespace_ignored_exact": 0.9534883720930233,
+      "character_error_rate": 0.005509641873278237,
+      "whitespace_ignored_cer": 0.006042296072507553
+    },
+    "rewards": {
+      "n": 32,
+      "strict_correct": 25,
+      "strict_exact": 0.78125,
+      "whitespace_ignored_correct": 32,
+      "whitespace_ignored_exact": 1.0,
+      "character_error_rate": 0.015730337078651686,
+      "whitespace_ignored_cer": 0.0
+    },
+    "inventory": {
+      "n": 68,
+      "strict_correct": 52,
+      "strict_exact": 0.7647058823529411,
+      "whitespace_ignored_correct": 67,
+      "whitespace_ignored_exact": 0.9852941176470589,
+      "character_error_rate": 0.018223234624145785,
+      "whitespace_ignored_cer": 0.0014204545454545455
+    }
+  },
+  "full_frame_latency": {
+    "inventory": {
+      "n": 90,
+      "mean_ms": 497.82527666650117,
+      "median_ms": 497.8902000002563,
+      "p95_ms": 593.4049750007944,
+      "min_ms": 407.6829000005091,
+      "max_ms": 623.5497999987274
+    },
+    "rewards": {
+      "n": 90,
+      "mean_ms": 512.0636455554026,
+      "median_ms": 508.15679999959684,
+      "p95_ms": 572.1873799991954,
+      "min_ms": 411.2067999994906,
+      "max_ms": 662.3374999999214
+    },
+    "riven": {
+      "n": 15,
+      "mean_ms": 64.79885333307418,
+      "median_ms": 64.70360000093933,
+      "p95_ms": 89.79887999903437,
+      "min_ms": 38.18429999955697,
+      "max_ms": 105.23149999971793
+    }
+  },
+  "full_frame_images": {
+    "inventory": 30,
+    "rewards": 30,
+    "riven": 5
+  },
+  "full_frame_repeats": 3,
+  "definitions": {
+    "recognition": "Held-out ground-truth crops; wrapped rows unfolded from original game pixels. Strict is case/punctuation/space sensitive.",
+    "detection": "218 held-out ROIs/cards, official PaddleOCR polygon IoU matching >0.5, micro aggregation.",
+    "full_frame_accuracy": "65 untouched screenshots jointly held out from detection and recognition training. Native domains: exact target-block text ignoring whitespace, prediction centroid within its annotated native block; unrelated HUD text is not scored. Riven: line polygon IoU >0.5 and whitespace-ignored exact transcription.",
+    "latency": "In-memory numpy image to OCR result, batch one request, sequential calls, CPUExecutionProvider; file decode, network and browser excluded. Full frame warm timings repeated three times; Python imports excluded from cold-start measurement.",
+    "split_caveat": "These held-out splits were used for model selection, not a new external blind test. Small Riven split; corpus coverage limited to Riven/relic/inventory interfaces."
+  }
+}

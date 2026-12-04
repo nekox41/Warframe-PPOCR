@@ -150,9 +150,10 @@ def publish_report(
             "box_thresh": 0.4,
             "unclip_ratio": 1.4,
             "text_score": 0.5,
+            "recognition_crop_scale": args.crop_scale,
         },
         "models": {
-            name: hashlib.sha256((ROOT / "models" / name).read_bytes()).hexdigest()
+            name: hashlib.sha256((args.models / name).read_bytes()).hexdigest()
             for name in ("det.onnx", "rec.onnx", "keys.txt")
         },
         "cold_start_and_first_frame_ms": cold,
@@ -192,6 +193,8 @@ def publish_report(
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--data", type=Path, default=ROOT / "benchmark-data")
+    p.add_argument("--models", type=Path, default=ROOT / "models")
+    p.add_argument("--crop-scale", type=float, default=1.0)
     p.add_argument("--output", type=Path, default=ROOT / "benchmarks/results")
     p.add_argument("--threads", type=int, default=4)
     p.add_argument("--repeats", type=int, default=3)
@@ -202,7 +205,9 @@ def main():
     detection = read(args.data / "detection.jsonl")
     full = read(args.data / "full.jsonl")
     start = time.perf_counter()
-    engine = load_engine(threads=args.threads)
+    engine = load_engine(
+        model_dir=args.models, threads=args.threads, crop_scale=args.crop_scale
+    )
     first = engine(load(args.data / full[0]["image"]))
     cold = (time.perf_counter() - start) * 1000
     if args.summarize:

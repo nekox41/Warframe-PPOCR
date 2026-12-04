@@ -2,10 +2,11 @@
 
 from pathlib import Path
 import json
-from rapidocr import RapidOCR, EngineType, OCRVersion
+from rapidocr import EngineType, OCRVersion
+from .context import ContextRapidOCR
 
 
-def load_engine(model_dir=None, threads=4):
+def load_engine(model_dir=None, threads=4, crop_scale=1.0):
     root = (
         Path(model_dir) if model_dir else Path(__file__).resolve().parents[1] / "models"
     )
@@ -35,7 +36,7 @@ def load_engine(model_dir=None, threads=4):
         "Rec.rec_img_shape": [3, 48, 480],
         "Rec.rec_batch_num": 8,
     }
-    engine = RapidOCR(params=params)
+    engine = ContextRapidOCR(params=params, crop_scale=crop_scale)
     engine._load_det_model()
     engine._load_rec_model()
     expected = len((root / "keys.txt").read_text(encoding="utf8").splitlines()) + 2

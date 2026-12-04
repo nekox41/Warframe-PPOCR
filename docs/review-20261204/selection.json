@@ -1,0 +1,10 @@
+{
+  "selected_weights": "v0.1.0 unchanged",
+  "recognition_crop_scale": 1.1,
+  "experimental_candidate_deployed": false,
+  "reason": "Candidate plus context ties full-frame target accuracy but has one more strict whitespace mismatch in recognition; keep existing weights with the independently verified context fix.",
+  "paired_raw_validation_index_sha256": "102595f952cd5adf2355f74952504de3cc32576a17717bf8dab8ee4429960ad7",
+  "validation_images_added_to_training": false,
+  "candidate_weights_retained": "output/warframe_review_rapidocr",
+  "candidate_rec_sha256": "908087b1d49ba656eed2361dee5e4bcb6bfa835d1d58c693517c99295b0b3817"
+}

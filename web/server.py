@@ -22,6 +22,10 @@ from rapidocr.ch_ppocr_rec.typings import TextRecInput
 
 WEB_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = WEB_DIR.parent
+sys.path.insert(0, str(PROJECT_DIR))
+from warframe_ocr.context import ContextRapidOCR
+
+CROP_SCALE = float(os.environ.get("WF_OCR_CROP_SCALE", "1.1"))
 MODEL_DIR = Path(os.environ.get("WF_OCR_MODELS", str(PROJECT_DIR / "models"))).resolve()
 DATA = PROJECT_DIR / "examples"
 SAMPLES = {
@@ -56,7 +60,7 @@ class Predictor:
                 "EngineConfig.onnxruntime.inter_op_num_threads": 1,
             }
         )
-        self.engine = RapidOCR(params=params)
+        self.engine = ContextRapidOCR(params=params, crop_scale=CROP_SCALE)
         self.lock = threading.Lock()
         self.threads = threads
         self.engine._load_det_model()
@@ -101,6 +105,7 @@ class Predictor:
         return {
             "device": f"RapidOCR · ONNX CPU · {self.threads}线程",
             "model": "Warframe PP-OCRv6 tiny",
+            "recognition_crop_scale": CROP_SCALE,
             "width": image.shape[1],
             "height": image.shape[0],
             "det_ms": ms(times[0]) if times else 0,
@@ -164,6 +169,7 @@ class Handler(BaseHTTPRequestHandler):
                     "dictionary_characters": MANIFEST["dictionary_characters"],
                     "rec_image_shape": [3, 48, 480],
                     "trained": not MANIFEST["smoke_only"],
+                    "recognition_crop_scale": CROP_SCALE,
                 },
             )
         elif path == "/api/samples":

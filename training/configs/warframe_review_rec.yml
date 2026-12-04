@@ -1,0 +1,132 @@
+Global:
+  model_name: PP-OCRv6_tiny_rec
+  debug: false
+  use_gpu: true
+  epoch_num: 6
+  log_smooth_window: 20
+  print_batch_step: 50
+  save_model_dir: ./output/warframe_review_rec
+  save_epoch_step: 2
+  eval_batch_step:
+  - 0
+  - 500
+  cal_metric_during_train: true
+  pretrained_model: ./output/warframe_game_rec/best_accuracy
+  checkpoints: null
+  save_inference_dir: ./output/warframe_review_rec_inference
+  use_visualdl: false
+  infer_img: ./train_data/warframe/crop_img/0SVRbxNo4U_crop_1.jpg
+  character_dict_path: ./train_data/warframe/game_20261202/game_dict.txt
+  max_text_length: 48
+  infer_mode: false
+  use_space_char: true
+  distributed: false
+  save_res_path: ./output/warframe_game_rec/predictions.txt
+  d2s_train_image_shape:
+  - 3
+  - 48
+  - 480
+  seed: 20261204
+Optimizer:
+  name: Adam
+  beta1: 0.9
+  beta2: 0.999
+  lr:
+    name: Cosine
+    learning_rate: 1.0e-05
+    warmup_epoch: 1
+  regularizer:
+    name: L2
+    factor: 3.0e-05
+Architecture:
+  model_type: rec
+  algorithm: SVTR_LCNet
+  Transform: null
+  Backbone:
+    name: PPLCNetV4
+    model_size: tiny
+  Head:
+    name: MultiHead
+    head_list:
+    - CTCHead:
+        Neck:
+          name: reshape
+        Head:
+          mid_channels: 80
+          use_guide: true
+          fc_decay: 1.0e-05
+    - NRTRHead:
+        nrtr_dim: 384
+        max_text_length: 48
+Loss:
+  name: MultiLoss
+  loss_config_list:
+  - CTCLoss: null
+  - NRTRLoss: null
+PostProcess:
+  name: CTCLabelDecode
+Metric:
+  name: RecMetric
+  main_indicator: acc
+Train:
+  dataset:
+    name: SimpleDataSet
+    ds_width: false
+    data_dir: ./train_data/warframe/
+    ext_op_transform_idx: 1
+    label_file_list:
+    - ./train_data/warframe/game_review_20261204/rec_train.txt
+    transforms:
+    - DecodeImage:
+        img_mode: BGR
+        channel_first: false
+    - RecAug: null
+    - MultiLabelEncode:
+        gtc_encode: NRTRLabelEncode
+        max_text_length: 48
+    - RecResizeImg:
+        image_shape:
+        - 3
+        - 48
+        - 480
+    - KeepKeys:
+        keep_keys:
+        - image
+        - label_ctc
+        - label_gtc
+        - length
+        - valid_ratio
+  loader:
+    shuffle: true
+    batch_size_per_card: 32
+    drop_last: true
+    num_workers: 0
+Eval:
+  dataset:
+    name: SimpleDataSet
+    data_dir: ./train_data/warframe/
+    label_file_list:
+    - ./train_data/warframe/game_review_20261204/rec_val.txt
+    transforms:
+    - DecodeImage:
+        img_mode: BGR
+        channel_first: false
+    - MultiLabelEncode:
+        gtc_encode: NRTRLabelEncode
+    - RecResizeImg:
+        image_shape:
+        - 3
+        - 48
+        - 480
+    - KeepKeys:
+        keep_keys:
+        - image
+        - label_ctc
+        - label_gtc
+        - length
+        - valid_ratio
+  loader:
+    shuffle: false
+    drop_last: false
+    batch_size_per_card: 32
+    num_workers: 0

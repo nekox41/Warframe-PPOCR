@@ -30,3 +30,16 @@ for name, anchor in (
     assert len(result.boxes) == len(result.txts) == len(result.scores)
     print(name, len(result.txts), "regions; anchor present")
 print("Tiny ONNX / RapidOCR smoke test passed")
+
+# The original riven regression has a clipped final 'n' with tight context.
+# Recognition-only context must fix it while preserving detector coordinates.
+riven = cv2.imdecode(
+    np.fromfile(ROOT / "examples/riven.png", dtype=np.uint8), cv2.IMREAD_COLOR
+)
+tight = load_engine(crop_scale=1.0)(riven)
+context = load_engine(crop_scale=1.1)(riven)
+assert any("鳄神Crita-visican" == "".join(text.split()) for text in context.txts)
+assert np.array_equal(
+    tight.boxes, context.boxes
+), "Recognition context changed detection coordinates"
+print("Recognition context / original-coordinate regression passed")

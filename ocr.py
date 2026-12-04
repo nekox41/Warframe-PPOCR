@@ -9,11 +9,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("image")
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--crop-scale", type=float, default=1.0)
     args = parser.parse_args()
     image = cv2.imdecode(np.fromfile(args.image, dtype=np.uint8), cv2.IMREAD_COLOR)
     if image is None:
         parser.error("Unable to decode image")
-    result = load_engine(threads=args.threads)(image)
+    result = load_engine(threads=args.threads, crop_scale=args.crop_scale)(image)
     items = []
     if result.boxes is not None:
         for box, text, score in zip(result.boxes, result.txts, result.scores):

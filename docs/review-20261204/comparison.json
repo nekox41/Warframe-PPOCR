@@ -1,0 +1,149 @@
+{
+  "v1-context": {
+    "rec_strict_correct": 1307,
+    "rec_normalized_correct": 1311,
+    "full": {
+      "riven": {
+        "correct": 43,
+        "n": 43
+      },
+      "rewards": {
+        "correct": 32,
+        "n": 32
+      },
+      "inventory": {
+        "correct": 68,
+        "n": 68
+      }
+    },
+    "latency": {
+      "inventory": {
+        "n": 90,
+        "mean_ms": 493.725362222075,
+        "median_ms": 483.9474500004144,
+        "p95_ms": 598.0640949998815,
+        "min_ms": 373.72379999942495,
+        "max_ms": 645.1360999999451
+      },
+      "rewards": {
+        "n": 90,
+        "mean_ms": 498.64545777784065,
+        "median_ms": 494.4721499996376,
+        "p95_ms": 555.2618550004809,
+        "min_ms": 391.01470000059635,
+        "max_ms": 628.0814000001556
+      },
+      "riven": {
+        "n": 15,
+        "mean_ms": 54.01372000051197,
+        "median_ms": 47.089200001209974,
+        "p95_ms": 69.8901300003854,
+        "min_ms": 40.7989000013913,
+        "max_ms": 71.06550000025891
+      }
+    },
+    "models": {
+      "det.onnx": "7104c7f5ba36f51d73e3a2bb1e19d22bb8b8fe8756e7f9db17618e64d85a0494",
+      "rec.onnx": "34d768d89c62b8c8a09b007594c05bdf90692d549126ba77f21d4774ee9b5d8a",
+      "keys.txt": "4a397ac2c0e82fb33cbae6932d0d7b295c6e41a43049c0280b32e553dddb40fd"
+    }
+  },
+  "candidate-plain": {
+    "rec_strict_correct": 1306,
+    "rec_normalized_correct": 1311,
+    "full": {
+      "riven": {
+        "correct": 41,
+        "n": 43
+      },
+      "rewards": {
+        "correct": 32,
+        "n": 32
+      },
+      "inventory": {
+        "correct": 67,
+        "n": 68
+      }
+    },
+    "latency": {
+      "inventory": {
+        "n": 90,
+        "mean_ms": 497.82527666650117,
+        "median_ms": 497.8902000002563,
+        "p95_ms": 593.4049750007944,
+        "min_ms": 407.6829000005091,
+        "max_ms": 623.5497999987274
+      },
+      "rewards": {
+        "n": 90,
+        "mean_ms": 512.0636455554026,
+        "median_ms": 508.15679999959684,
+        "p95_ms": 572.1873799991954,
+        "min_ms": 411.2067999994906,
+        "max_ms": 662.3374999999214
+      },
+      "riven": {
+        "n": 15,
+        "mean_ms": 64.79885333307418,
+        "median_ms": 64.70360000093933,
+        "p95_ms": 89.79887999903437,
+        "min_ms": 38.18429999955697,
+        "max_ms": 105.23149999971793
+      }
+    },
+    "models": {
+      "det.onnx": "7104c7f5ba36f51d73e3a2bb1e19d22bb8b8fe8756e7f9db17618e64d85a0494",
+      "rec.onnx": "908087b1d49ba656eed2361dee5e4bcb6bfa835d1d58c693517c99295b0b3817",
+      "keys.txt": "4a397ac2c0e82fb33cbae6932d0d7b295c6e41a43049c0280b32e553dddb40fd"
+    }
+  },
+  "candidate-context": {
+    "rec_strict_correct": 1306,
+    "rec_normalized_correct": 1311,
+    "full": {
+      "riven": {
+        "correct": 43,
+        "n": 43
+      },
+      "rewards": {
+        "correct": 32,
+        "n": 32
+      },
+      "inventory": {
+        "correct": 68,
+        "n": 68
+      }
+    },
+    "latency": {
+      "inventory": {
+        "n": 90,
+        "mean_ms": 495.88420666655617,
+        "median_ms": 486.915699999372,
+        "p95_ms": 582.9292300004454,
+        "min_ms": 394.51499999995576,
+        "max_ms": 619.4044000003487
+      },
+      "rewards": {
+        "n": 90,
+        "mean_ms": 503.76585222220456,
+        "median_ms": 503.637950000666,
+        "p95_ms": 556.0245050000958,
+        "min_ms": 415.687100001378,
+        "max_ms": 612.746499999048
+      },
+      "riven": {
+        "n": 15,
+        "mean_ms": 55.623073333360175,
+        "median_ms": 50.91249999895808,
+        "p95_ms": 71.82270000048447,
+        "min_ms": 41.15569999885338,
+        "max_ms": 73.00360000044748
+      }
+    },
+    "models": {
+      "det.onnx": "7104c7f5ba36f51d73e3a2bb1e19d22bb8b8fe8756e7f9db17618e64d85a0494",
+      "rec.onnx": "908087b1d49ba656eed2361dee5e4bcb6bfa835d1d58c693517c99295b0b3817",
+      "keys.txt": "4a397ac2c0e82fb33cbae6932d0d7b295c6e41a43049c0280b32e553dddb40fd"
+    }
+  }
+}

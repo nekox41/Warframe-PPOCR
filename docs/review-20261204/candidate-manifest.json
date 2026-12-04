@@ -1,0 +1,39 @@
+{
+  "architecture": "PP-OCRv6 tiny",
+  "format": "ONNX",
+  "smoke_only": false,
+  "dictionary_characters": 3497,
+  "ctc_classes": 3499,
+  "models": {
+    "rec": {
+      "file": "rec.onnx",
+      "bytes": 3366886,
+      "sha256": "908087b1d49ba656eed2361dee5e4bcb6bfa835d1d58c693517c99295b0b3817",
+      "source_checkpoint": "best_accuracy.pdparams",
+      "source_sha256": "e057a6a8e1e16a20dc02bbce3a8008b9c73801a925d16f040ca43eca57f2eec5",
+      "opset": 17,
+      "precision": "FP32",
+      "input": [
+        "DynamicDimension.0",
+        3,
+        48,
+        "DynamicDimension.1"
+      ]
+    },
+    "det": {
+      "file": "det.onnx",
+      "bytes": 1793184,
+      "sha256": "7104c7f5ba36f51d73e3a2bb1e19d22bb8b8fe8756e7f9db17618e64d85a0494",
+      "source_checkpoint": "best_accuracy.pdparams",
+      "source_sha256": "b10d9d0cd7406ddc24dddde63a84c95d9bccd290adaa3f83070ec883ea9dc88b",
+      "opset": 17,
+      "precision": "FP32",
+      "input": [
+        "DynamicDimension.0",
+        3,
+        "DynamicDimension.1",
+        "DynamicDimension.2"
+      ]
+    }
+  }
+}

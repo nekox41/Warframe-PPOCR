@@ -37,7 +37,7 @@ python -m venv .venv
 
 ```bash
 pip install -r requirements.txt
-python ocr.py examples/riven.png
+python ocr.py examples/riven.png --crop-scale 1.1
 ```
 
 也可以从 Python 调用：
@@ -45,7 +45,7 @@ python ocr.py examples/riven.png
 ```python
 from warframe_ocr import load_engine
 
-ocr = load_engine(threads=4)
+ocr = load_engine(threads=4, crop_scale=1.1)
 result = ocr("examples/relic-rewards.png")
 
 if result.txts is not None:
@@ -66,6 +66,8 @@ python web/server.py
 <p align="center"><img src="docs/assets/web-demo.jpg" alt="真实网页演示：右侧识别结果与左侧原图识别框联动" width="100%" /></p>
 
 默认是 **ONNX CPU，4 线程**。可以调整线程数、最大检测边长与过滤阈值。训练时使用过 GPU，不代表网页推理也必须占用显卡。
+
+> **2026-12-04 核验更新**：失败样例中发现了首字母被裁掉、对白字幕遮挡和识别框过紧的问题。原始 v0.1.0 数字与下载包保留；当前网页采用旧权重 + 1.1 倍识别上下文；同批指定目标匹配为紫卡 43/43、奖励 32/32、仓库 68/68（已见验证集调参结果，非盲测）。以下表格保留 v0.1.0 原始基线；修复与训练候选的完整对比见 [数据与边界核验](docs/DATA_REVIEW.md)。
 
 ## 实测表现
 

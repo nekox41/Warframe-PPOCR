@@ -1,0 +1,15 @@
+{
+  "original_train": 22481,
+  "quarantined_train": 124,
+  "validation_unchanged": true,
+  "added_native_lines": 3860,
+  "new_train": 26217,
+  "rejected_boundary_candidates": {
+    "boundary_not_confirmed_by_existing_model": 25
+  },
+  "new_lines_by_domain": {
+    "inventory": 3314,
+    "rewards": 546
+  },
+  "note": "Conservative candidate quarantine is not a confirmed-error count; no validation image becomes training data."
+}
