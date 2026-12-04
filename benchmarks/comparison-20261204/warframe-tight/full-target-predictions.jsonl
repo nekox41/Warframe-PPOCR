@@ -1,0 +1,143 @@
+{"image": "full/inventory/2685cadf5f10ed63e6.png", "domain": "inventory", "expected": "前纪 P16 遗物", "predicted": "前纪 P16 遗物", "ms": 0, "bbox": [948, 558, 1127, 586]}
+{"image": "full/inventory/541d03191bc228b1b7.png", "domain": "inventory", "expected": "中纪 B4 遗物 [光辉]", "predicted": "中纪 B4 遗物 [光辉]", "ms": 0, "bbox": [73, 635, 253, 683]}
+{"image": "full/inventory/92be4e0c331d82c41b.png", "domain": "inventory", "expected": "前纪 G6 遗物 [光辉]", "predicted": "前纪 G6 遗物 [光辉]", "ms": 0, "bbox": [948, 509, 1127, 557]}
+{"image": "full/inventory/92be4e0c331d82c41b.png", "domain": "inventory", "expected": "前纪 G4 遗物", "predicted": "前纪 G4 遗物", "ms": 0, "bbox": [73, 322, 253, 350]}
+{"image": "full/inventory/52bebb9d75bd7e3ced.png", "domain": "inventory", "expected": "Lavos Prime 蓝图", "predicted": "Lavos Prime 蓝 图", "ms": 0, "bbox": [73, 315, 253, 363]}
+{"image": "full/inventory/1ddc6125c315d5c9d7.png", "domain": "inventory", "expected": "中纪 V2 遗物 [无瑕]", "predicted": "中纪 V2 遗物 [无瑕]", "ms": 0, "bbox": [292, 771, 471, 820]}
+{"image": "full/inventory/1ddc6125c315d5c9d7.png", "domain": "inventory", "expected": "中纪 V2 遗物 [光辉]", "predicted": "中纪 V2 遗物 [光辉]", "ms": 0, "bbox": [73, 771, 253, 820]}
+{"image": "full/inventory/1ddc6125c315d5c9d7.png", "domain": "inventory", "expected": "中纪 V2 遗物", "predicted": "中纪 V2 遗物", "ms": 0, "bbox": [948, 584, 1127, 612]}
+{"image": "full/inventory/30273f13d1257c0901.png", "domain": "inventory", "expected": "后纪 G4 遗物 [光辉]", "predicted": "后纪 G4 遗物 [光辉]", "ms": 0, "bbox": [729, 219, 909, 267]}
+{"image": "full/inventory/30273f13d1257c0901.png", "domain": "inventory", "expected": "后纪 G6 遗物 [无瑕]", "predicted": "后纪 G6 遗物 [无瑕]", "ms": 0, "bbox": [292, 634, 471, 682]}
+{"image": "full/inventory/30273f13d1257c0901.png", "domain": "inventory", "expected": "后纪 G6 遗物 [优良]", "predicted": "后纪 G6 遗物 [优良]", "ms": 0, "bbox": [1166, 426, 1346, 474]}
+{"image": "full/inventory/30273f13d1257c0901.png", "domain": "inventory", "expected": "后纪 G5 遗物 [无瑕]", "predicted": "后纪 G5 遗物 [无瑕]", "ms": 0, "bbox": [510, 426, 690, 474]}
+{"image": "full/rewards/7b445aad1f510f1711.png", "domain": "rewards", "expected": "旋刃飞刀 Prime 蓝图", "predicted": "旋刃飞刀 Prime 蓝图", "ms": 0, "bbox": [723, 401, 962, 430]}
+{"image": "full/inventory/37b08e49f9fa7243e5.png", "domain": "inventory", "expected": "麦格努斯 Prime 蓝图", "predicted": "麦格努斯 Prime 蓝图", "ms": 0, "bbox": [729, 449, 909, 497]}
+{"image": "full/inventory/37b08e49f9fa7243e5.png", "domain": "inventory", "expected": "龙辰 Prime 刀刃", "predicted": "龙辰 Prime 刀刃", "ms": 0, "bbox": [292, 883, 471, 912]}
+{"image": "full/rewards/0e6bb5bbab97486de7.png", "domain": "rewards", "expected": "西诺斯 Prime 上弓臂", "predicted": "西诺斯 Prime 上弓臂", "ms": 0, "bbox": [601, 401, 841, 430]}
+{"image": "full/rewards/8838fefb3cc39fc8f3.png", "domain": "rewards", "expected": "Protea Prime 机体 蓝图", "predicted": "Protea Prime 机体 蓝 图", "ms": 0, "bbox": [1126, 546, 1443, 611]}
+{"image": "full/rewards/42f24ccc3ea170364b.png", "domain": "rewards", "expected": "西诺斯 Prime 上弓臂", "predicted": "西诺斯 Prime 上弓臂", "ms": 0, "bbox": [1288, 574, 1605, 611]}
+{"image": "full/rewards/ded6d036100d18455d.png", "domain": "rewards", "expected": "圣英 Prime 枪管", "predicted": "圣英 Prime 枪管", "ms": 0, "bbox": [1611, 574, 1928, 611]}
+{"image": "full/rewards/cfbd954fa758972f9c.png", "domain": "rewards", "expected": "Volt Prime 机体 蓝图", "predicted": "Volt Prime 机体 蓝图", "ms": 0, "bbox": [965, 574, 1282, 611]}
+{"image": "full/rewards/e1e56b3b2a2923903b.png", "domain": "rewards", "expected": "Volt Prime 机体 蓝图", "predicted": "Volt Prime 机体 蓝图", "ms": 0, "bbox": [1288, 574, 1605, 611]}
+{"image": "full/rewards/e50f977f964301f02f.png", "domain": "rewards", "expected": "西诺斯 Prime 下弓臂", "predicted": "西诺斯 Prime 下弓臂", "ms": 0, "bbox": [1288, 574, 1605, 611]}
+{"image": "full/rewards/542d103b67def63bbf.png", "domain": "rewards", "expected": "沙罗之牙 Prime 刀刃", "predicted": "沙罗之牙 Prime 刀刃", "ms": 0, "bbox": [803, 574, 1120, 611]}
+{"image": "full/inventory/841b6e2ab180eb16a3.png", "domain": "inventory", "expected": "后纪 H5 遗物", "predicted": "后纪 H5 遗物", "ms": 0, "bbox": [1166, 465, 1346, 493]}
+{"image": "full/inventory/841b6e2ab180eb16a3.png", "domain": "inventory", "expected": "后纪 H4 遗物 [光辉]", "predicted": "后纪 H4 遗物 [光辉]", "ms": 0, "bbox": [73, 445, 253, 493]}
+{"image": "full/inventory/d896c12bf6f7fd8b9a.png", "domain": "inventory", "expected": "中纪 A3 遗物", "predicted": "中纪 A3 遗物", "ms": 0, "bbox": [729, 787, 909, 815]}
+{"image": "detection/riven/auoO4QZue6.png", "domain": "riven", "expected": "18", "predicted": "18", "ms": 0}
+{"image": "detection/riven/auoO4QZue6.png", "domain": "riven", "expected": "征服榴炮 Sati-", "predicted": "征月服榴炮 Sati-", "ms": 0}
+{"image": "detection/riven/auoO4QZue6.png", "domain": "riven", "expected": "parcicron", "predicted": "parcicron", "ms": 0}
+{"image": "detection/riven/auoO4QZue6.png", "domain": "riven", "expected": "+109.6% 多重射击", "predicted": "+109.6% 多重射击", "ms": 0}
+{"image": "detection/riven/auoO4QZue6.png", "domain": "riven", "expected": "+54.4% 弹药效率", "predicted": "+54.4% 弹药效率", "ms": 0}
+{"image": "detection/riven/auoO4QZue6.png", "domain": "riven", "expected": "+176.7% 暴击几率", "predicted": "+176.7% 暴击几率", "ms": 0}
+{"image": "detection/riven/auoO4QZue6.png", "domain": "riven", "expected": "-48% 弹药最大值", "predicted": "-48% 弹药最大值", "ms": 0}
+{"image": "detection/riven/auoO4QZue6.png", "domain": "riven", "expected": "段位 12", "predicted": "段位 12", "ms": 0}
+{"image": "detection/riven/auoO4QZue6.png", "domain": "riven", "expected": "291", "predicted": "291", "ms": 0}
+{"image": "full/inventory/908548ddca1f659e23.png", "domain": "inventory", "expected": "加拉亚 Prime 刀刃", "predicted": "加拉亚 Prime 刀 刃", "ms": 0, "bbox": [292, 314, 471, 362]}
+{"image": "full/rewards/b8f93ad468e01ae291.png", "domain": "rewards", "expected": "狼牙 Prime 刀刃", "predicted": "狼牙 Prime 刀刃", "ms": 0, "bbox": [1288, 574, 1605, 611]}
+{"image": "full/rewards/fa26dd1bd652f57f43.png", "domain": "rewards", "expected": "Mesa Prime 机体 蓝图", "predicted": "Mesa Prime 机体 蓝图", "ms": 0, "bbox": [1449, 574, 1767, 611]}
+{"image": "full/rewards/016abbfa76d03866a7.png", "domain": "rewards", "expected": "圣英 Prime 枪管", "predicted": "圣英 Prime 枪管", "ms": 0, "bbox": [965, 574, 1282, 611]}
+{"image": "full/inventory/45e425b778d83ace17.png", "domain": "inventory", "expected": "前纪 R2 遗物 [无瑕]", "predicted": "前纪 R2 遗物 [无瑕]", "ms": 0, "bbox": [510, 850, 690, 898]}
+{"image": "full/inventory/45e425b778d83ace17.png", "domain": "inventory", "expected": "前纪 P7 遗物 [无瑕]", "predicted": "前纪 P7 遗物 [无瑕]", "ms": 0, "bbox": [948, 228, 1127, 276]}
+{"image": "full/inventory/45e425b778d83ace17.png", "domain": "inventory", "expected": "前纪 P8 遗物 [优良]", "predicted": "前纪 P8 遗物 [优良]", "ms": 0, "bbox": [73, 435, 253, 483]}
+{"image": "full/inventory/1d6ebe812b28560d4c.png", "domain": "inventory", "expected": "前纪 N3 遗物", "predicted": "前纪 N3 遗物", "ms": 0, "bbox": [510, 558, 690, 586]}
+{"image": "full/inventory/1d6ebe812b28560d4c.png", "domain": "inventory", "expected": "前纪 N3 遗物 [光辉]", "predicted": "前纪 N3 遗物 [光辉]", "ms": 0, "bbox": [948, 538, 1127, 586]}
+{"image": "full/inventory/1d6ebe812b28560d4c.png", "domain": "inventory", "expected": "前纪 N5 遗物 [优良]", "predicted": "前纪 N5 遗物 [优良]", "ms": 0, "bbox": [1166, 746, 1346, 794]}
+{"image": "full/inventory/1d6ebe812b28560d4c.png", "domain": "inventory", "expected": "前纪 N5 遗物", "predicted": "前纪 N5 遗物", "ms": 0, "bbox": [948, 766, 1127, 794]}
+{"image": "full/inventory/1d6ebe812b28560d4c.png", "domain": "inventory", "expected": "前纪 N4 遗物 [无瑕]", "predicted": "前纪 N4 遗物 [无瑕]", "ms": 0, "bbox": [729, 746, 909, 794]}
+{"image": "full/inventory/1d6ebe812b28560d4c.png", "domain": "inventory", "expected": "前纪 N2 遗物 [优良]", "predicted": "前纪 N2 遗物 [优良]", "ms": 0, "bbox": [1166, 331, 1346, 379]}
+{"image": "full/inventory/16e3f18364968f6558.png", "domain": "inventory", "expected": "中纪 Z11 遗物 [光辉]", "predicted": "中纪 Z11 遗物 [光辉]", "ms": 0, "bbox": [292, 658, 471, 706]}
+{"image": "full/inventory/16e3f18364968f6558.png", "domain": "inventory", "expected": "中纪 Z11 遗物", "predicted": "中纪 Z11 遗物", "ms": 0, "bbox": [729, 678, 909, 706]}
+{"image": "full/inventory/16e3f18364968f6558.png", "domain": "inventory", "expected": "中纪 Z1 遗物", "predicted": "中纪 Z1 遗物", "ms": 0, "bbox": [948, 263, 1127, 292]}
+{"image": "full/inventory/16e3f18364968f6558.png", "domain": "inventory", "expected": "中纪 Z11 遗物 [优良]", "predicted": "中纪 Z11遗物 [优良]", "ms": 0, "bbox": [73, 658, 253, 706]}
+{"image": "full/inventory/7921c0b170527f00bc.png", "domain": "inventory", "expected": "迅发电浆炮 Prime 蓝图", "predicted": "迅发电浆炮 Prime 蓝图", "ms": 0, "bbox": [510, 289, 690, 338]}
+{"image": "full/rewards/04b8ba193bcca3a047.png", "domain": "rewards", "expected": "Voruna Prime 系统 蓝图", "predicted": "Voruna Prime 系统 蓝 图", "ms": 0, "bbox": [1611, 546, 1928, 611]}
+{"image": "full/inventory/4f223e6aa56fea5d3f.png", "domain": "inventory", "expected": "后纪 H4 遗物 [光辉]", "predicted": "后纪 H4 遗物 [光辉]", "ms": 0, "bbox": [948, 276, 1127, 324]}
+{"image": "full/inventory/4f223e6aa56fea5d3f.png", "domain": "inventory", "expected": "后纪 H5 遗物", "predicted": "后纪 H5 遗物", "ms": 0, "bbox": [729, 503, 909, 532]}
+{"image": "full/rewards/fcc4f4c62f5b795db3.png", "domain": "rewards", "expected": "降灵追猎者 Prime 蓝图", "predicted": "降灵追猎者 Prime 蓝 图", "ms": 0, "bbox": [1086, 381, 1326, 430]}
+{"image": "full/rewards/294dabb35b2c8ae1f2.png", "domain": "rewards", "expected": "Mirage Prime 机体 蓝图", "predicted": "Mirage Prime 机体 蓝 图", "ms": 0, "bbox": [1449, 546, 1767, 611]}
+{"image": "full/rewards/cc1acef2dc0904b296.png", "domain": "rewards", "expected": "迅发电浆炮 Prime 蓝图", "predicted": "迅发电浆炮  Prime 蓝 图", "ms": 0, "bbox": [803, 546, 1120, 611]}
+{"image": "full/rewards/cc1acef2dc0904b296.png", "domain": "rewards", "expected": "Volt Prime 机体 蓝图", "predicted": "Volt Prime 机体 蓝图", "ms": 0, "bbox": [1449, 574, 1767, 611]}
+{"image": "full/rewards/b2f1a8eacf5fd57aee.png", "domain": "rewards", "expected": "狼牙 Prime 握柄", "predicted": "狼牙 Prime 握柄", "ms": 0, "bbox": [641, 574, 959, 611]}
+{"image": "full/rewards/b5f3d34dc777b0e255.png", "domain": "rewards", "expected": "Lavos Prime 蓝图", "predicted": "Lavos Prime 蓝图", "ms": 0, "bbox": [641, 574, 959, 611]}
+{"image": "full/inventory/a7e7659f7b4927ee87.png", "domain": "inventory", "expected": "前纪 S6 遗物 [光辉]", "predicted": "前纪 S6 遗物 [光辉]", "ms": 0, "bbox": [1166, 229, 1346, 277]}
+{"image": "full/rewards/631157ade55520e442.png", "domain": "rewards", "expected": "狼牙 Prime 握柄", "predicted": "狼牙 Prime 握柄", "ms": 0, "bbox": [641, 574, 959, 611]}
+{"image": "full/rewards/db4f6cdf091e3b999b.png", "domain": "rewards", "expected": "Garuda Prime 蓝图", "predicted": "Garuda Prime 蓝图", "ms": 0, "bbox": [803, 574, 1120, 611]}
+{"image": "full/rewards/74692732fa7f772fea.png", "domain": "rewards", "expected": "双簧管 Prime 枪管", "predicted": "双簧管 Prime 枪管", "ms": 0, "bbox": [965, 574, 1282, 611]}
+{"image": "full/inventory/c6a89c2ba45d5fb878.png", "domain": "inventory", "expected": "Octavia Prime 头部神经光元", "predicted": "Octavia Prime 头 部神经光元", "ms": 0, "bbox": [948, 209, 1127, 257]}
+{"image": "full/inventory/c6a89c2ba45d5fb878.png", "domain": "inventory", "expected": "Octavia Prime 蓝图", "predicted": "Octavia Prime 蓝 图", "ms": 0, "bbox": [729, 209, 909, 257]}
+{"image": "full/inventory/c6a89c2ba45d5fb878.png", "domain": "inventory", "expected": "Protea Prime 机体 蓝图", "predicted": "Protea Prime 机 体 蓝图", "ms": 0, "bbox": [510, 623, 690, 672]}
+{"image": "full/rewards/a7d374072664e68bf8.png", "domain": "rewards", "expected": "Atlas Prime 机体 蓝图", "predicted": "At las Prime 机体 蓝图", "ms": 0, "bbox": [1611, 574, 1928, 611]}
+{"image": "full/inventory/04a8dabad7fbef1476.png", "domain": "inventory", "expected": "前纪 O1 遗物 [优良]", "predicted": "前纪 O1 遗物 [优良]", "ms": 0, "bbox": [292, 228, 471, 276]}
+{"image": "full/inventory/04a8dabad7fbef1476.png", "domain": "inventory", "expected": "前纪 O3 遗物 [无瑕]", "predicted": "前纪 O3 遗物 赋无瑕]", "ms": 0, "bbox": [948, 435, 1127, 483]}
+{"image": "full/inventory/04a8dabad7fbef1476.png", "domain": "inventory", "expected": "前纪 O4 遗物 [无瑕]", "predicted": "前纪 O4 遗物 [无瑕]", "ms": 0, "bbox": [729, 642, 909, 691]}
+{"image": "full/inventory/04a8dabad7fbef1476.png", "domain": "inventory", "expected": "前纪 O5 遗物 [无瑕]", "predicted": "前纪 O5 遗物 [无瑕]", "ms": 0, "bbox": [292, 850, 471, 898]}
+{"image": "full/inventory/b661b5fdef03277c64.png", "domain": "inventory", "expected": "Chroma Prime 头盔", "predicted": "Chroma Prime 头盔", "ms": 0, "bbox": [510, 418, 690, 467]}
+{"image": "full/inventory/b661b5fdef03277c64.png", "domain": "inventory", "expected": "Ember Prime 头部神经光元", "predicted": "Ember Prime 头 部神经光元", "ms": 0, "bbox": [948, 626, 1127, 674]}
+{"image": "full/inventory/b661b5fdef03277c64.png", "domain": "inventory", "expected": "Chroma Prime 系统 蓝图", "predicted": "Chroma Prime 系统 蓝图", "ms": 0, "bbox": [510, 626, 690, 674]}
+{"image": "full/inventory/b661b5fdef03277c64.png", "domain": "inventory", "expected": "Ember Prime 机体 蓝图", "predicted": "FEmber Prime 机 体 蓝图", "ms": 0, "bbox": [292, 833, 471, 881]}
+{"image": "full/inventory/baabcf28813f55f14f.png", "domain": "inventory", "expected": "前纪 K3 遗物 [无瑕]", "predicted": "前纪 K3 遗物 [无瑕]", "ms": 0, "bbox": [292, 228, 471, 276]}
+{"image": "full/inventory/baabcf28813f55f14f.png", "domain": "inventory", "expected": "前纪 K8 遗物 [无瑕]", "predicted": "前纪 K8 遗物 [无瑕]", "ms": 0, "bbox": [510, 850, 690, 898]}
+{"image": "full/inventory/baabcf28813f55f14f.png", "domain": "inventory", "expected": "前纪 K7 遗物", "predicted": "前纪 K7 遗物", "ms": 0, "bbox": [1166, 662, 1346, 691]}
+{"image": "full/inventory/baabcf28813f55f14f.png", "domain": "inventory", "expected": "前纪 K5 遗物 [光辉]", "predicted": "前纪 K5 遗物 [光辉]", "ms": 0, "bbox": [510, 435, 690, 483]}
+{"image": "full/inventory/4db84cec1cc6d03d8b.png", "domain": "inventory", "expected": "Mesa Prime 系统", "predicted": "Mesa Prime 系统", "ms": 0, "bbox": [73, 232, 253, 260]}
+{"image": "full/inventory/4db84cec1cc6d03d8b.png", "domain": "inventory", "expected": "Mirage Prime 机体 蓝图", "predicted": "Mirage Prime 机 体 蓝图", "ms": 0, "bbox": [729, 419, 909, 468]}
+{"image": "full/rewards/ee562d718451c03880.png", "domain": "rewards", "expected": "Nyx Prime 头部神经光元 蓝图", "predicted": "Nyx Prime 头部神经光 元 蓝图", "ms": 0, "bbox": [965, 546, 1282, 611]}
+{"image": "detection/riven/gPt0JGm3MF.png", "domain": "riven", "expected": "18", "predicted": "18", "ms": 0}
+{"image": "detection/riven/gPt0JGm3MF.png", "domain": "riven", "expected": "毒囊双枪 Acri-", "predicted": "毒囊双枪 Acri-", "ms": 0}
+{"image": "detection/riven/gPt0JGm3MF.png", "domain": "riven", "expected": "critacan", "predicted": "critacan", "ms": 0}
+{"image": "detection/riven/gPt0JGm3MF.png", "domain": "riven", "expected": "+126.8% 多重射击", "predicted": "+126.8% 多重射击", "ms": 0}
+{"image": "detection/riven/gPt0JGm3MF.png", "domain": "riven", "expected": "+162.5% 暴击几率", "predicted": "+162.5% 暴击几率", "ms": 0}
+{"image": "detection/riven/gPt0JGm3MF.png", "domain": "riven", "expected": "+108.5% 暴击伤害", "predicted": "+108.5% 暴击伤害", "ms": 0}
+{"image": "detection/riven/gPt0JGm3MF.png", "domain": "riven", "expected": "x0.63 对 Infested 的伤害", "predicted": "x0.63 对 Infested 的伤害", "ms": 0}
+{"image": "detection/riven/gPt0JGm3MF.png", "domain": "riven", "expected": "段位 14", "predicted": "段位 14", "ms": 0}
+{"image": "detection/riven/gPt0JGm3MF.png", "domain": "riven", "expected": "78", "predicted": "78", "ms": 0}
+{"image": "full/rewards/9aafe1f47dbb3a95a9.png", "domain": "rewards", "expected": "狼牙 Prime 握柄", "predicted": "狼牙 Prime 握柄", "ms": 0, "bbox": [1449, 574, 1767, 611]}
+{"image": "full/inventory/1002733e712c35a566.png", "domain": "inventory", "expected": "中纪 W2 遗物 [无瑕]", "predicted": "中纪 W2 遗物 [无瑕]", "ms": 0, "bbox": [292, 827, 471, 876]}
+{"image": "full/inventory/1002733e712c35a566.png", "domain": "inventory", "expected": "中纪 V8 遗物 [光辉]", "predicted": "中纪 V8 遗物 [光辉]", "ms": 0, "bbox": [73, 413, 253, 461]}
+{"image": "full/inventory/1002733e712c35a566.png", "domain": "inventory", "expected": "中纪 V8 遗物", "predicted": "中纪 V8 遗物", "ms": 0, "bbox": [948, 225, 1127, 254]}
+{"image": "detection/riven/TMCQBkNDvJ.png", "domain": "riven", "expected": "18", "predicted": "18", "ms": 0}
+{"image": "detection/riven/TMCQBkNDvJ.png", "domain": "riven", "expected": "托里德 Acri-", "predicted": "托里德 Acri-", "ms": 0}
+{"image": "detection/riven/TMCQBkNDvJ.png", "domain": "riven", "expected": "visican", "predicted": "visican", "ms": 0}
+{"image": "detection/riven/TMCQBkNDvJ.png", "domain": "riven", "expected": "+95.4% 多重射击", "predicted": "+95.4% 多重射击", "ms": 0}
+{"image": "detection/riven/TMCQBkNDvJ.png", "domain": "riven", "expected": "+182.6% 伤害", "predicted": "+182.6% 伤害", "ms": 0}
+{"image": "detection/riven/TMCQBkNDvJ.png", "domain": "riven", "expected": "+135.6% 暴击伤害", "predicted": "+135.6% 暴击伤害", "ms": 0}
+{"image": "detection/riven/TMCQBkNDvJ.png", "domain": "riven", "expected": "+76.9% 武器后坐力", "predicted": "+76.9% 武器后坐力", "ms": 0}
+{"image": "detection/riven/TMCQBkNDvJ.png", "domain": "riven", "expected": "段位 10", "predicted": "段位 10", "ms": 0}
+{"image": "detection/riven/TMCQBkNDvJ.png", "domain": "riven", "expected": "190", "predicted": "190", "ms": 0}
+{"image": "full/rewards/24aba6c1f2ca9f8197.png", "domain": "rewards", "expected": "狂鲨 Prime 枪机", "predicted": "狂鲨 Prime 枪机", "ms": 0, "bbox": [965, 574, 1282, 611]}
+{"image": "full/inventory/2966b2f77c14a1ba9e.png", "domain": "inventory", "expected": "雷克斯双枪 Prime 蓝图", "predicted": "雷克斯双枪 Prime 蓝图", "ms": 0, "bbox": [510, 534, 690, 582]}
+{"image": "full/inventory/2966b2f77c14a1ba9e.png", "domain": "inventory", "expected": "食人鱼 Prime 蓝图", "predicted": "食人鱼 Prime 蓝 图", "ms": 0, "bbox": [1166, 741, 1346, 789]}
+{"image": "full/inventory/3148b8a708e1f57f18.png", "domain": "inventory", "expected": "Oberon Prime 蓝图", "predicted": "Oberon Prime 蓝 图", "ms": 0, "bbox": [510, 354, 690, 403]}
+{"image": "full/inventory/3148b8a708e1f57f18.png", "domain": "inventory", "expected": "Octavia Prime 头部神经光元", "predicted": "Octavia Prime 头 部神经光元", "ms": 0, "bbox": [948, 562, 1127, 610]}
+{"image": "full/inventory/3148b8a708e1f57f18.png", "domain": "inventory", "expected": "Octavia Prime 蓝图", "predicted": "Octavia Prime 蓝 图", "ms": 0, "bbox": [729, 562, 909, 610]}
+{"image": "full/rewards/f4955c7b316bd4b5b8.png", "domain": "rewards", "expected": "狂鲨 Prime 枪机", "predicted": "狂鲨 Prime 枪机", "ms": 0, "bbox": [641, 574, 959, 611]}
+{"image": "full/rewards/f4955c7b316bd4b5b8.png", "domain": "rewards", "expected": "麦格努斯 Prime 蓝图", "predicted": "麦格努斯  Prime 蓝图", "ms": 0, "bbox": [1288, 574, 1605, 611]}
+{"image": "detection/riven/1zbPwPvyHT.png", "domain": "riven", "expected": "18", "predicted": "18", "ms": 0}
+{"image": "detection/riven/1zbPwPvyHT.png", "domain": "riven", "expected": "逐枭 Cari-satiata", "predicted": "逐枭 Cari-satiata", "ms": 0}
+{"image": "detection/riven/1zbPwPvyHT.png", "domain": "riven", "expected": "+142.5% 多重射击", "predicted": "+142.5% 多重射击", "ms": 0}
+{"image": "detection/riven/1zbPwPvyHT.png", "domain": "riven", "expected": "+110.1% 病毒伤害", "predicted": "+110.1% 病毒伤害", "ms": 0}
+{"image": "detection/riven/1zbPwPvyHT.png", "domain": "riven", "expected": "+182.8% 伤害", "predicted": "+182.8% 伤害", "ms": 0}
+{"image": "detection/riven/1zbPwPvyHT.png", "domain": "riven", "expected": "-81.3% 暴击几率", "predicted": "-81.3% 暴击几率", "ms": 0}
+{"image": "detection/riven/1zbPwPvyHT.png", "domain": "riven", "expected": "段位 10", "predicted": "段位 10", "ms": 0}
+{"image": "detection/riven/1zbPwPvyHT.png", "domain": "riven", "expected": "334", "predicted": "334", "ms": 0}
+{"image": "detection/riven/G3l8BHctFY.png", "domain": "riven", "expected": "10", "predicted": "10", "ms": 0}
+{"image": "detection/riven/G3l8BHctFY.png", "domain": "riven", "expected": "鳄神 Crita-visican", "predicted": "鳄神 Crita-visicar", "ms": 0}
+{"image": "detection/riven/G3l8BHctFY.png", "domain": "riven", "expected": "+20.4% 伤害", "predicted": "+20.4% 伤害", "ms": 0}
+{"image": "detection/riven/G3l8BHctFY.png", "domain": "riven", "expected": "+14% 多重射击", "predicted": "+14% 多重射击", "ms": 0}
+{"image": "detection/riven/G3l8BHctFY.png", "domain": "riven", "expected": "+12.2% 暴击几率", "predicted": "+12.2% 暴击几率", "ms": 0}
+{"image": "detection/riven/G3l8BHctFY.png", "domain": "riven", "expected": "-8.2% 触发几率", "predicted": "-8.2% 触发几率", "ms": 0}
+{"image": "detection/riven/G3l8BHctFY.png", "domain": "riven", "expected": "段位 14", "predicted": "段位 14", "ms": 0}
+{"image": "detection/riven/G3l8BHctFY.png", "domain": "riven", "expected": "100", "predicted": "100", "ms": 0}
+{"image": "full/inventory/bcc96ebfde34c0cd66.png", "domain": "inventory", "expected": "降灵追猎者 Prime 蓝图", "predicted": "降灵追猎者 Prime 蓝图", "ms": 0, "bbox": [510, 472, 690, 520]}
+{"image": "full/rewards/5375f42fe4d30f5245.png", "domain": "rewards", "expected": "西诺斯 Prime 上弓臂", "predicted": "西诺斯 Prime 上弓臂", "ms": 0, "bbox": [844, 401, 1083, 430]}
+{"image": "full/inventory/b7325d31ae84225c26.png", "domain": "inventory", "expected": "Rhino Prime 机体", "predicted": "Rhino Prime 机 体", "ms": 0, "bbox": [729, 684, 909, 732]}
+{"image": "full/inventory/b7325d31ae84225c26.png", "domain": "inventory", "expected": "Protea Prime 机体 蓝图", "predicted": "Protea Prime 机 体 蓝图", "ms": 0, "bbox": [510, 269, 690, 317]}
+{"image": "full/inventory/101fa4887323d56067.png", "domain": "inventory", "expected": "后纪 A3 遗物 [无瑕]", "predicted": "后纪 A3 遗物 [无瑕]", "ms": 0, "bbox": [948, 650, 1127, 699]}
+{"image": "full/rewards/1e789d8864175a4807.png", "domain": "rewards", "expected": "狼牙 Prime 握柄", "predicted": "狼牙 Prime 握柄", "ms": 0, "bbox": [1449, 574, 1767, 611]}
+{"image": "full/inventory/1e513698169646dd2a.png", "domain": "inventory", "expected": "前纪 V10 遗物 [优良]", "predicted": "前纪 V10 遗物 [优良]", "ms": 0, "bbox": [510, 747, 690, 795]}
+{"image": "full/inventory/97262e97d9a76e846b.png", "domain": "inventory", "expected": "后纪 H4 遗物 [光辉]", "predicted": "后纪 H4 遗物 [光辉]", "ms": 0, "bbox": [948, 672, 1127, 720]}
+{"image": "full/rewards/0591d1b0c8beff4038.png", "domain": "rewards", "expected": "Nidus Prime 头部神经光元 蓝图", "predicted": "Nidus Prime 头部神经 光元 蓝图", "ms": 0, "bbox": [965, 546, 1282, 611]}
+{"image": "full/inventory/1fe602ae7eb33863d0.png", "domain": "inventory", "expected": "中纪 T9 遗物 [无瑕]", "predicted": "中纪 T9 遗物 [无瑕]", "ms": 0, "bbox": [948, 733, 1127, 782]}
+{"image": "full/inventory/1fe602ae7eb33863d0.png", "domain": "inventory", "expected": "中纪 T5 遗物", "predicted": "中纪 T5 遗物", "ms": 0, "bbox": [292, 338, 471, 367]}
+{"image": "full/rewards/66441830bd54527c18.png", "domain": "rewards", "expected": "野猪 Prime 枪管", "predicted": "野猪 Prime 枪管", "ms": 0, "bbox": [1611, 574, 1928, 611]}

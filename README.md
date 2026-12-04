@@ -1,31 +1,22 @@
-<p align="center">
-  <img src="docs/assets/hero.png" alt="Warframe-PPOCR — 粉色猫耳 OC 与文字识别面板" width="100%" />
-</p>
+<p align="center"><img src="docs/assets/hero.png" alt="Warframe-PPOCR OC 项目图" width="100%" /></p>
 
+<h1 align="center">Warframe-PPOCR</h1>
+<p align="center">轻量、高效、精准的Warframe OCR模型</p>
 <p align="center">
   <a href="https://github.com/nekox41/Warframe-PPOCR/releases"><img alt="Release" src="https://img.shields.io/github/v/release/nekox41/Warframe-PPOCR?style=flat-square&color=d885ad" /></a>
   <img alt="ONNX FP32" src="https://img.shields.io/badge/ONNX-FP32-7c92bc?style=flat-square" />
-  <img alt="Models size" src="https://img.shields.io/badge/tiny_models-4.92_MiB-d885ad?style=flat-square" />
-  <a href="https://github.com/nekox41/Warframe-PPOCR/actions/workflows/smoke.yml"><img alt="Model smoke test" src="https://github.com/nekox41/Warframe-PPOCR/actions/workflows/smoke.yml/badge.svg" /></a>
+  <img alt="4.92 MiB" src="https://img.shields.io/badge/tiny_models-4.92_MiB-d885ad?style=flat-square" />
+  <a href="https://github.com/nekox41/Warframe-PPOCR/actions/workflows/smoke.yml"><img alt="Tests" src="https://github.com/nekox41/Warframe-PPOCR/actions/workflows/smoke.yml/badge.svg" /></a>
 </p>
+<p align="center"><a href="#快速启动">快速启动</a> · <a href="#基准测试">基准测试</a> · <a href="#模型与数据集">模型与数据集</a> · <a href="#训练与复现">训练与复现</a></p>
 
-<h3 align="center">把游戏里的字，变成可以使用的文本。</h3>
-<p align="center">面向 Warframe 简体中文界面的轻量 OCR · PP-OCRv6 tiny 微调 · RapidOCR 直接加载</p>
-<p align="center"><a href="#三分钟上手">快速开始</a> · <a href="#实测表现">Benchmark</a> · <a href="#在网页里检查识别结果">网页演示</a> · <a href="docs/BENCHMARK.md">评测方法</a> · <a href="models/MODEL_CARD.md">模型说明</a></p>
+Warframe-PPOCR 基于 **PaddleOCR 的 PP-OCRv6 tiny**，针对 Warframe 简体中文界面微调文本检测与识别模型。训练覆盖紫卡、虚空遗物奖励，以及仓库中的遗物和 Prime 部件；新增素材直接取自游戏渲染，保留金色字、透明背景和自动换行等真实细节。多行名称使用原始像素拆分或展开，不重新绘制字体。
 
-## 这个项目做什么
+使用 RTX 5060 分别进行 **25 轮识别微调、35 轮检测微调**，并针对识别裁剪边界做回归修复。最终两个 FP32 ONNX 文件合计 **4.92 MiB**，可通过 RapidOCR 在 CPU 上运行。在相同的 1,313 条验证文字上，忽略空白后的整条匹配率由通用 tiny 的 **93.45%** 提升至 **99.85%**。下面同时提供原始裁剪和当前网页方案的完整截图结果，方便区分训练与推理设置的影响。
 
-最初只是想读准紫卡上的武器名和属性。后来加入了遗物奖励、仓库里的遗物和 Prime 部件：金色字、透明背景、自动换行，都是游戏里很常见、也很值得认真处理的细节。
+## 快速启动
 
-这里提供的是一套**已经训练好的小模型**，而不是需要先跑一遍训练的 PaddleOCR 源码。检测和识别两个 ONNX 文件合计 **4.92 MiB**，用 RapidOCR + ONNX Runtime 就能在 CPU 上运行。识别结果带坐标，可以接进工具，也可以直接在网页里对照原图检查。
-
-- **能直接用**：模型、字典、命令行和网页都在仓库里，推理无需安装 PaddlePaddle。
-- **能看得清**：鼠标指向右侧文字，原图会高亮对应识别框，并显示局部切片。
-- **结果有依据**：公开验证集索引、逐条预测、评测脚本与可下载的测试图片。
-
-## 三分钟上手
-
-建议使用 Python 3.12。当前公开测试环境是 Windows 11、Python 3.13.1、RapidOCR 3.10.0、ONNX Runtime 1.32.0。
+建议使用 Python 3.12。推理只需要 RapidOCR 与 ONNX Runtime，无需安装 PaddlePaddle。最终模型和字典已包含在仓库中。
 
 ```bash
 git clone https://github.com/nekox41/Warframe-PPOCR.git
@@ -33,14 +24,16 @@ cd Warframe-PPOCR
 python -m venv .venv
 ```
 
-激活虚拟环境：Windows 用 `.venv\Scripts\activate`，Linux/macOS 用 `source .venv/bin/activate`。然后：
+激活虚拟环境：Windows 使用 `.venv\Scripts\activate`；Linux/macOS 使用 `source .venv/bin/activate`。
 
 ```bash
 pip install -r requirements.txt
 python ocr.py examples/riven.png --crop-scale 1.1
 ```
 
-也可以从 Python 调用：
+### 通过 RapidOCR 调用
+
+`load_engine` 返回 RapidOCR 实例，配置好检测模型、识别模型和对应字典。`crop_scale=1.1` 给识别裁剪增加上下文，返回的检测框坐标保持不变。
 
 ```python
 from warframe_ocr import load_engine
@@ -50,131 +43,110 @@ result = ocr("examples/relic-rewards.png")
 
 if result.txts is not None:
     for text, score, box in zip(result.txts, result.scores, result.boxes):
-        print(text, round(float(score), 4), box.tolist())
+        print(text, float(score), box.tolist())
 ```
 
-> `score` 是单条结果的置信度，不是这个模型在所有图片上的准确率。需要确认识别位置时，先看框，再看文字。
+已有 RapidOCR 项目可以直接替换 `Det.model_path`、`Rec.model_path` 和 `Rec.rec_keys_path`。完整参数见 [加载代码](warframe_ocr/__init__.py)；模型、字典应成套使用。识别建议输入为 `[3,48,480]`，CTC 输出为 3499 通道。
 
-## 在网页里检查识别结果
+### 使用网页快速体验
 
 ```bash
 python web/server.py
 ```
 
-打开 **http://127.0.0.1:8765**。拖入截图、选择图片或 `Ctrl+V` 粘贴，右侧会显示文本、置信度、检测耗时、识别耗时和总耗时。悬停结果即可定位原图；还支持多图历史和复制文本 / JSON。
+打开 **http://127.0.0.1:8765**，拖入图片、选择文件或 `Ctrl+V` 粘贴截图。右侧显示识别文本、置信度、检测耗时、识别耗时和总耗时；鼠标指向结果时，原图高亮对应框，并显示局部切片。支持多图历史和复制文本 / JSON。
 
-<p align="center"><img src="docs/assets/web-demo.jpg" alt="真实网页演示：右侧识别结果与左侧原图识别框联动" width="100%" /></p>
+<p align="center"><img src="docs/assets/web-demo.jpg" alt="本地网页识别示例" width="100%" /></p>
 
-默认是 **ONNX CPU，4 线程**。可以调整线程数、最大检测边长与过滤阈值。训练时使用过 GPU，不代表网页推理也必须占用显卡。
+默认使用 CPU 4 线程和 1.1 倍识别上下文，可在网页调整线程数、检测边长和过滤阈值。设置环境变量 `WF_OCR_CROP_SCALE=1.0` 可回退原始裁剪。
 
-> **2026-12-04 核验更新**：失败样例中发现了首字母被裁掉、对白字幕遮挡和识别框过紧的问题。原始 v0.1.0 数字与下载包保留；当前网页采用旧权重 + 1.1 倍识别上下文；同批指定目标匹配为紫卡 43/43、奖励 32/32、仓库 68/68（已见验证集调参结果，非盲测）。以下表格保留 v0.1.0 原始基线；修复与训练候选的完整对比见 [数据与边界核验](docs/DATA_REVIEW.md)。
+## 基准测试
 
-## 实测表现
+对照使用 **RapidOCR 3.10.0 发布的通用 PP-OCRv6 tiny ONNX 权重**，保留其原始 6904 字字典，SHA256 与上游清单一致；本项目字典为 3497 字。两者均是 tiny 架构，输出字典规模不同，模型大小和延时也会受此影响。来源见 [RapidOCR 模型清单](https://github.com/RapidAI/RapidOCR/blob/main/python/rapidocr/default_models.yaml) 与 [本次模型记录](benchmarks/comparison-20261204/generic-tight/benchmark.json)。
 
-以下均为仓库中这两个 **最终 ONNX** 通过 RapidOCR 跑出的结果。测试机器为 **AMD Ryzen 5 5500X3D（6 核 12 线程）**，单请求顺序执行，ONNX Runtime CPU 4 线程、FP32；检测最大边长 2560，识别高度 48。
+测试环境：**Ryzen 5 5500X3D · Windows 11 · ONNX Runtime 1.32.0 · FP32 · CPU 4 线程**。统一检测最大边长 2560、识别输入 `[3,48,480]`、阈值与图片，单请求顺序运行。四组原始输出全部公开，未用训练 FPS 换算推理延时。
 
-### 先看真实用法：完整截图 → 目标文字
+### 文字识别：相同的 1313 条验证裁剪
 
-这一步没有给模型预先裁好的文字。输入原始截图，经过检测、裁剪和识别后，再对照截图中的留出目标。
-
-| 场景 | 原图数 | 正确目标 / 全部目标 | 目标文字完全匹配率¹ | 总耗时中位数 | 总耗时 P95 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 紫卡 | 5 | 41/43 | **95.35%** | **84.7 ms** | 96.8 ms |
-| 遗物奖励 | 30 | 32/32 | **100.00%** | **640.8 ms** | 684.8 ms |
-| 仓库 | 30 | 66/68 | **97.06%** | **589.8 ms** | 691.6 ms |
-
-¹ 忽略自动换行和空白差异，大小写、数字和标点仍须正确。紫卡按有完整标注的文字行匹配；遗物与仓库按原生名称文本块匹配。**这是已标注目标的准确率，不是整屏所有 HUD 文字的准确率。** 65 张原图中的目标同时满足检测图像留出和识别名称留出，按固定种子抽样；每图计时 3 次。
-
-P95 的意思是：本次测试中，95% 的请求在这个时间以内完成。计时从内存图片进入 OCR 开始，到结果返回为止，**不含磁盘解码、上传和浏览器绘制**。桌面环境未做锁频或独占负载隔离，所以它是这台机器的实测值，不是对所有设备的承诺。
-
-<p align="center"><img src="docs/assets/benchmark.svg" alt="完整截图的目标文字准确率和 CPU 延时" width="100%" /></p>
-
-### 再拆开看：文字本身能读多准
-
-给识别器正确裁剪好的文字，能够更清楚地看出问题出在“找框”还是“读字”。原生多行名称保留真实截图像素，只把各行按顺序展开为单行输入；不会重绘字体。
-
-| 场景 | 文字样本 | 严格匹配 | 严格准确率 | 忽略空白准确率 | 字符错误率 CER |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 紫卡 | 41 | 41/41 | 100.00% | 100.00% | 0.0000% |
-| 遗物奖励 | 394 | 393/394 | 99.75% | 99.75% | 0.0186% |
-| 仓库 | 878 | 873/878 | 99.43% | 99.89% | 0.0466% |
-| **合计** | **1313** | **1307/1313** | **99.54%** | **99.85%** | **0.0366%** |
-
-严格匹配要求大小写、空格、数字、标点全部相同。CER 则按编辑距离统计字的增删改，越低越好。识别器单个文字裁剪的耗时中位数为 **4.16 ms**，这不等于整张截图的 OCR 耗时。
-
-### 检测框能找多全
-
-在 218 张留出图上，以多边形 **IoU > 0.5** 一对一匹配，再汇总所有框。原生游戏界面使用有完整名称行标注的区域，紫卡使用完整卡片。
-
-| 场景 | 图片数 | Precision | Recall | F1 |
+| 模型 | 整条匹配（忽略空白） | 字符错误率（忽略空白，越低越好） | 严格整条匹配 | 单条识别中位延时 |
 | --- | ---: | ---: | ---: | ---: |
-| 紫卡 | 5 | 100.00% | 100.00% | 100.00% |
-| 遗物奖励 | 143 | 95.98% | 95.98% | 95.98% |
-| 仓库 | 70 | 96.96% | 99.24% | 98.09% |
-| **合计** | **218** | **96.83%** | **98.68%** | **97.74%** |
+| 通用 PP-OCRv6 tiny | 1227/1313 · **93.45%** | 0.72% | 6.63% | 3.54 ms |
+| Warframe-PPOCR | 1311/1313 · **99.85%** | 0.02% | 99.54% | 2.93 ms |
 
-### 好看的数字，也需要看分母
+通用模型经常省略 `Prime` 与中文之间的空格，因此严格匹配与去空白匹配差距较大。这里把两者一起公开；**主指标对两个模型应用相同的去空白规则**，保留大小写、数字和标点，不使用物品词典纠错。
 
-- 遗物奖励的 **32/32** 表示这次抽中的 32 个留出名称都读对了，不能据此推出任意奖励画面都能 100% 识别。
-- 紫卡留出集较小：41 个识别裁剪、5 张卡片。它很适合发现回归，不足以覆盖所有随机词缀、主题和分辨率。
-- 这些留出集在训练中用于选优，因此公布的是**验证表现，不是新的第三方盲测**。当前覆盖紫卡、遗物奖励和仓库，聊天、任务 HUD、其他语言等还需要另做验证。
+### 完整截图：检测 → 裁剪 → 识别
 
-更完整的定义、置信区间、设置与结果见 [评测说明](docs/BENCHMARK.md)，原始机器可读结果见 [benchmark.json](benchmarks/results/benchmark.json)。
+输入 65 张原图，统计已标注的 43 条紫卡文字、32 个奖励名称、68 个仓库名称。两列“原始裁剪”使用相同参数，可直接观察权重差异；最后一列是当前网页采用的边界修复方案。
 
-## 失败样例也留着
+| 场景 | 通用 tiny · 原始裁剪 | 本项目 · 原始裁剪 | 本项目 · 1.1 上下文 |
+| --- | ---: | ---: | ---: |
+| 紫卡 | 40/43 · 93.02% | 41/43 · 95.35% | 43/43 · 100.00% |
+| 遗物奖励 | 29/32 · 90.62% | 32/32 · 100.00% | 32/32 · 100.00% |
+| 仓库 | 49/68 · 72.06% | 66/68 · 97.06% | 68/68 · 100.00% |
 
-| 场景 | 标注 | 实际输出 |
-| --- | --- | --- |
-| 奖励文字裁剪 | `Mesa Prime 机体 蓝图` | `lesa Prime 机体 蓝图` |
-| 完整紫卡 | `鳄神 Crita-visican` | `鳄神 Crita-visicar` |
-| 完整仓库 | `Ember Prime 机体 蓝图` | `FEmber Prime 机 体 蓝图` |
+<p align="center"><img src="docs/assets/comparison.svg" alt="通用 PP-OCRv6 tiny 与 Warframe-PPOCR 的准确率和延时对照" width="100%" /></p>
 
-这也是网页保留识别框和局部预览的原因：有时是某个字没读准，有时是边界或背景干扰。先把位置看清楚，比只盯着一个置信度分数更有帮助。全部逐条输出都在 [`benchmarks/results`](benchmarks/results)。
+### 完整管线延时：中位数 / P95
 
-## 复现 Benchmark
+每张完整图重复 3 次，共 195 次请求 / 方案。计时从内存中的图片进入 OCR 开始，到结果返回结束，不包含磁盘解码、HTTP 上传和网页绘制。
+
+| 场景 | 通用 tiny · 原始裁剪 | 本项目 · 原始裁剪 | 本项目 · 1.1 上下文 |
+| --- | ---: | ---: | ---: |
+| 紫卡 | 55.0 / 64.9 ms | 70.1 / 75.7 ms | 55.4 / 73.4 ms |
+| 遗物奖励 | 528.6 / 575.6 ms | 511.4 / 556.7 ms | 517.1 / 567.8 ms |
+| 仓库 | 521.2 / 590.3 ms | 487.7 / 578.5 ms | 496.6 / 582.9 ms |
+
+**这些是验证集结果，包含用于选优和调参的已见样本，不是独立盲测。** 完整图只评估已标注目标，不代表整屏 HUD；5 张紫卡和 32 个奖励目标也不足以保证其他画面全部正确。旧裁剪中发现的截字、字幕遮挡以及检测几何标注问题均保留并记录，未偷偷删除难例。完整方法、通用模型的 1.1 上下文结果和检测指标见 [对照评测说明](docs/COMPARISON.md)，问题核验见 [数据报告](docs/DATA_REVIEW.md)。
+
+## 模型与数据集
+
+小型模型和脚本直接放在 Git 中，完整训练 / 验证图片通过 [v0.2.0 Release](https://github.com/nekox41/Warframe-PPOCR/releases/tag/v0.2.0) 分发。每个数据包都有 SHA256；训练与验证包还包含逐文件校验索引。
+
+| 下载 | 内容 |
+| --- | --- |
+| [正式 ONNX 模型](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/warframe-ppocr-tiny-onnx.zip) | 检测 + 识别 + 3497 字字典 + 元数据；与仓库 `models/` 一致 |
+| [通用 tiny 对照模型](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/generic-ppocrv6-tiny-onnx.zip) | 上游原始 FP32 ONNX、原始字典与来源 SHA256 |
+| [完整训练数据](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/training-data.zip) | 原版识别 22481 条、检测 2165 张；复核版识别 26217 条所引用的全部图片与标签 |
+| [完整验证数据](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/validation-data.zip) | 识别 1313 条、检测 218 张，含标签与字典 |
+| [原生文字块来源](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/source-crops.zip) | 13548 个原生文字块，供核验拆行、裁剪和遮挡 |
+| [完整图评测数据](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/benchmark-data.zip) | 1313 条识别裁剪、218 张检测图、65 张完整截图及目标索引 |
+| [训练检查点](https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/training-checkpoints.zip) | 初始化权重、正式训练的 rec/det best、六轮实验候选 rec best |
+| [数据清单](datasets/manifest.json) | 文件数量、标签索引数量、下载地址与 SHA256 |
+
+下载训练、验证与检查点：
 
 ```bash
-# 从 v0.1.0 Release 下载测试图片，并校验 SHA256
+python scripts/download_data.py
+python scripts/verify_data.py --decode-images
+```
+
+也可以只下载验证包：`python scripts/download_data.py --groups validation`。`--all` 会加上原生文字块与完整图评测包。已有本地文件如果与发布版本不一致，下载器会停止，避免覆盖修改。
+
+## 训练与复现
+
+训练标签保留两套：正式模型使用原版 **22481 / 1313** 识别样本与 **2165 / 218** 检测图片；复核实验隔离 124 条质量候选，增补 3860 条真实单行，形成 **26217 / 1313** 识别划分。六轮候选未优于“正式权重 + 裁剪修复”，因此单独提供，不替换正式模型。
+
+新识别数据按去空白名称分组，检测图按连续 8 帧分组；旧紫卡划分保留。紫卡包含已有真实与合成训练样本，新增奖励和仓库来自游戏原生渲染。具体处理、配置、PaddleOCR 版本和 GPU 环境见 [训练说明](training/README.md)。
+
+在安装好 Paddle GPU 环境的独立 PaddleOCR 源码目录上训练：
+
+```bash
+python scripts/train.py --paddle-root /path/to/PaddleOCR --task rec
+python scripts/train.py --paddle-root /path/to/PaddleOCR --task det
+```
+
+复现完整基准测试：
+
+```bash
 python scripts/download_benchmark.py
-
-# 使用相同的留出索引、阈值和随机种子
-python scripts/benchmark.py --data benchmark-data --threads 4 --repeats 3
+python scripts/compare_models.py --threads 4 --repeats 3
 ```
 
-测试集通过 [GitHub Releases](https://github.com/nekox41/Warframe-PPOCR/releases/tag/v0.1.0) 单独分发，不让日常克隆仓库带上几百 MB 截图。默认命令会重新运行模型；`--summarize` 仅重新汇总已有逐条结果。
+只测试本项目：`python scripts/benchmark.py --crop-scale 1.1 --output local/my-benchmark`。对照脚本自动下载并核验通用 tiny 权重，依次运行两组权重 × 两种裁剪上下文，保存每张图的文字、坐标和耗时。图表可用 `python scripts/render_comparison.py` 重建。
 
-## 模型与目录
+## 许可与致谢
 
-| 文件 | 用途 | 大小 |
-| --- | --- | ---: |
-| [`models/det.onnx`](models/det.onnx) | PP-OCRv6 tiny 文本检测 | 1.71 MiB |
-| [`models/rec.onnx`](models/rec.onnx) | PP-OCRv6 tiny CTC 文字识别 | 3.21 MiB |
-| [`models/keys.txt`](models/keys.txt) | 3497 字符的固定顺序字典 | UTF-8 |
-| [`models/manifest.json`](models/manifest.json) | 模型来源、SHA256、输入形状 | JSON |
+感谢 [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)、[RapidOCR](https://github.com/RapidAI/RapidOCR) 和 [ONNX Runtime](https://github.com/microsoft/onnxruntime)。项目代码使用 MIT 许可，上游实现、模型来源和游戏图片另见 [第三方说明](THIRD_PARTY_NOTICES.md)；游戏图片不因上传而变成 MIT 素材。
 
-识别输入为动态批次和宽度的 `[N,3,48,W]`；推荐预处理形状 `[3,48,480]`。CTC 输出 **3499** 通道，包含 blank 和空格。模型内也嵌入了字符表，**请把检测模型、识别模型和字典作为一套使用**。
-
-```text
-models/             最终 ONNX、字典与校验信息
-warframe_ocr/       RapidOCR 加载入口与检测评测器
-web/                本地网页与服务端
-examples/           三类真实示例截图
-scripts/            命令行测试、评测与图表生成
-benchmarks/         数据索引信息和逐条结果
-training/           训练配置与数据处理记录
-docs/               评测定义、模型说明和项目图
-```
-
-## 训练记录
-
-本轮训练把紫卡、遗物奖励和仓库合并：识别 **22,481** 条训练 / **1,313** 条验证，检测 **2,165** 张训练 / **218** 张验证；新增原始截图 **1,949** 张。紫卡训练中保留了原有合成样本；新增奖励和仓库来自游戏实时渲染。9 个带私用区 UI 图标字符的识别样本被隔离。
-
-新识别样本按去空白后的名称分组，检测图按连续 8 帧分组，避免相邻截图直接跨训练和验证。使用 RTX 5060 继续微调旧紫卡权重：识别 25 轮、检测 35 轮。字典扩展保留了旧字符与空格权重。
-
-详细配置与约束见 [`training`](training) 和 [模型卡](models/MODEL_CARD.md)。这里提供推理权重和可下载的评测集；完整训练集与训练检查点未随仓库分发。
-
-## 致谢与许可
-
-感谢 [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)、[RapidOCR](https://github.com/RapidAI/RapidOCR) 和 [ONNX Runtime](https://github.com/microsoft/onnxruntime)。项目代码沿用仓库的 MIT 许可；上游实现、模型来源与游戏素材另见 [第三方说明](THIRD_PARTY_NOTICES.md)。
-
-横幅采用作者提供的 OC 参考，由内置 imagegen 绘制；[提示词](docs/assets/image-prompt.txt) 随项目保留。Warframe 与游戏素材归 Digital Extremes 等权利人所有，本项目为非官方工具。
+项目图使用作者提供的 OC 参考，由 imagegen 绘制，[提示词](docs/assets/image-prompt.txt) 随仓库保留。Warframe 为 Digital Extremes 的作品，本项目为非官方工具。

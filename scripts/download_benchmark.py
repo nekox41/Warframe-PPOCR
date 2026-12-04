@@ -4,7 +4,7 @@ import hashlib, urllib.request, zipfile, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.1.0/"
+BASE = "https://github.com/nekox41/Warframe-PPOCR/releases/download/v0.2.0/"
 expected = (
     urllib.request.urlopen(BASE + "benchmark-data.zip.sha256")
     .read()

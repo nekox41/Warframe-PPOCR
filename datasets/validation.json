@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "counts": {
+    "game_20261202/rec_train.txt": 22481,
+    "game_20261202/det_train.txt": 2165,
+    "game_review_20261204/rec_train.txt": 26217,
+    "game_20261202/rec_val.txt": 1313,
+    "game_20261202/det_val.txt": 218,
+    "game_review_20261204/rec_val.txt": 1313
+  },
+  "unique_referenced_images": 28057,
+  "decoded": true
+}

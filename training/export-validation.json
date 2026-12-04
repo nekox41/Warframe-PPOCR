@@ -1,0 +1,20 @@
+{
+  "rec": {
+    "task": "rec",
+    "opset": 17,
+    "precision": "FP32",
+    "training_checkpoint_sha256": "380d8c046d3b1a25df06037c9190efdbb1d71164a0eaf399ecee822e784af3ca",
+    "onnx_sha256": "3690addccadfa1bbeb97d1ddf2186b701a32bae8371637ccae9a1964f54878fe",
+    "max_abs_error": 3.874301910400391e-06,
+    "passed": true
+  },
+  "det": {
+    "task": "det",
+    "opset": 17,
+    "precision": "FP32",
+    "training_checkpoint_sha256": "b10d9d0cd7406ddc24dddde63a84c95d9bccd290adaa3f83070ec883ea9dc88b",
+    "onnx_sha256": "3048efbe4c6aa6ac3f787f1e3602d4993a1359eff3ea8756fde9198db8968b56",
+    "max_abs_error": 1.1602703864355135e-07,
+    "passed": true
+  }
+}

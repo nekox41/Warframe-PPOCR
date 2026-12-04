@@ -94,4 +94,8 @@ fig.savefig(output.with_suffix(".png"), dpi=160, facecolor=fig.get_facecolor())
 print(output)
 
 svg = ROOT / "docs/assets/benchmark.svg"
-svg.write_text("\n".join(line.rstrip() for line in svg.read_text(encoding="utf8").splitlines()) + "\n", encoding="utf8")
+svg.write_text(
+    "\n".join(line.rstrip() for line in svg.read_text(encoding="utf8").splitlines())
+    + "\n",
+    encoding="utf8",
+)
