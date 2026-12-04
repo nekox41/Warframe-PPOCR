@@ -1,0 +1,28 @@
+[
+  {
+    "domain": "riven",
+    "input_size": [
+      352,
+      489
+    ],
+    "detector_tensor": [
+      1,
+      3,
+      480,
+      352
+    ]
+  },
+  {
+    "domain": "inventory",
+    "input_size": [
+      1920,
+      1009
+    ],
+    "detector_tensor": [
+      1,
+      3,
+      1024,
+      1920
+    ]
+  }
+]

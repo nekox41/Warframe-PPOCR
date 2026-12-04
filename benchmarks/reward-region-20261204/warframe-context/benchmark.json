@@ -1,0 +1,111 @@
+{
+  "target_accuracy": {
+    "n": 32,
+    "strict_correct": 24,
+    "strict_exact": 0.75,
+    "whitespace_ignored_correct": 32,
+    "whitespace_ignored_exact": 1.0,
+    "character_error_rate": 0.017977528089887642,
+    "whitespace_ignored_cer": 0.0
+  },
+  "latency": {
+    "n": 90,
+    "mean_ms": 57.90128666667442,
+    "median_ms": 56.611200000588724,
+    "p95_ms": 76.97757500063743,
+    "min_ms": 37.084300000060466,
+    "max_ms": 97.65460000016901
+  },
+  "detection_latency": {
+    "n": 90,
+    "mean_ms": 37.81269777787707,
+    "median_ms": 38.21845000038593,
+    "p95_ms": 47.49020999915955,
+    "min_ms": 21.29640000021027,
+    "max_ms": 63.52549999974144
+  },
+  "recognition_latency": {
+    "n": 90,
+    "mean_ms": 18.41102666668222,
+    "median_ms": 16.814749999866763,
+    "p95_ms": 35.51984000023367,
+    "min_ms": 5.436700001155259,
+    "max_ms": 61.44800000038231
+  },
+  "resolutions": [
+    {
+      "source": [
+        2560,
+        1440
+      ],
+      "ocr_input": [
+        1306,
+        102
+      ],
+      "detector_tensor": [
+        1,
+        3,
+        320,
+        1312
+      ],
+      "images": 26
+    },
+    {
+      "source": [
+        1920,
+        1009
+      ],
+      "ocr_input": [
+        980,
+        71
+      ],
+      "detector_tensor": [
+        1,
+        3,
+        256,
+        992
+      ],
+      "images": 4
+    }
+  ],
+  "by_players": {
+    "2": {
+      "images": 7,
+      "latency": {
+        "n": 21,
+        "mean_ms": 51.979009523988466,
+        "median_ms": 51.57169999984035,
+        "p95_ms": 66.1443999997573,
+        "min_ms": 42.21189999952912,
+        "max_ms": 71.52119999955175
+      }
+    },
+    "3": {
+      "images": 11,
+      "latency": {
+        "n": 33,
+        "mean_ms": 52.93699696961664,
+        "median_ms": 54.60079999829759,
+        "p95_ms": 62.66831999964779,
+        "min_ms": 37.084300000060466,
+        "max_ms": 66.3604999990639
+      }
+    },
+    "4": {
+      "images": 12,
+      "latency": {
+        "n": 36,
+        "mean_ms": 65.90654722221088,
+        "median_ms": 64.4303499993839,
+        "p95_ms": 87.45427499934522,
+        "min_ms": 47.921400000632275,
+        "max_ms": 97.65460000016901
+      }
+    }
+  },
+  "model_sha256": {
+    "det.onnx": "7104c7f5ba36f51d73e3a2bb1e19d22bb8b8fe8756e7f9db17618e64d85a0494",
+    "rec.onnx": "34d768d89c62b8c8a09b007594c05bdf90692d549126ba77f21d4774ee9b5d8a",
+    "keys.txt": "4a397ac2c0e82fb33cbae6932d0d7b295c6e41a43049c0280b32e553dddb40fd"
+  }
+}

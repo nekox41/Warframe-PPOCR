@@ -43,3 +43,35 @@ assert np.array_equal(
     tight.boxes, context.boxes
 ), "Recognition context changed detection coordinates"
 print("Recognition context / original-coordinate regression passed")
+
+from warframe_ocr.reward_region import (
+    crop_reward_region,
+    group_reward_lines,
+    screen_boxes,
+)
+
+reward_image = cv2.imdecode(
+    np.fromfile(ROOT / "examples/relic-rewards.png", dtype=np.uint8), cv2.IMREAD_COLOR
+)
+strip, crop_box = crop_reward_region(reward_image)
+reward_result = load_engine(crop_scale=1.1)(strip)
+reward_names = group_reward_lines(
+    reward_result.boxes, reward_result.txts, strip.shape[1], 4
+)
+expected_rewards = [
+    "Sevagoth Prime 系统 蓝图",
+    "祸根 Prime 刀刃",
+    "迦伦提恩 Prime 刀刃",
+    "伯斯顿 Prime 枪托",
+]
+assert ["".join(s.split()) for s in reward_names] == [
+    "".join(s.split()) for s in expected_rewards
+]
+mapped = screen_boxes(reward_result.boxes, crop_box)
+assert (
+    np.isfinite(mapped).all()
+    and (mapped[..., 0] >= 0).all()
+    and (mapped[..., 0] <= reward_image.shape[1]).all()
+)
+assert (mapped[..., 1] >= 0).all() and (mapped[..., 1] <= reward_image.shape[0]).all()
+print("Fixed reward strip / four-column grouping regression passed")

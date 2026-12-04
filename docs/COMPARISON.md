@@ -1,5 +1,7 @@
 # 通用 PP-OCRv6 tiny 与 Warframe-PPOCR 对照
 
+> 本页遗物奖励延时是历史整屏输入口径。当前README改用固定奖励区域，实际输入分辨率、延时和数据不变证明见 [奖励区域评测](REWARD_REGION_BENCHMARK.md)。紫卡和仓库输入口径保持不变。
+
 清理版：识别验证输入1311条；2条独立确认的损坏样本与2张对应检测训练ROI已移除。排除清单见 [exclusions.json](../datasets/exclusions.json)。
 
 2026-12-04 在同一台电脑按固定顺序重新测试：`generic-tight` → `warframe-tight` → `generic-context` → `warframe-context`。训练已退出，数据包压缩安排在全部计时结束后。普通桌面后台负载未隔离，未锁频，不把几毫秒的变化当成确定的速度提升。

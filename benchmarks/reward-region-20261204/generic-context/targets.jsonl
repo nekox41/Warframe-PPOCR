@@ -1,0 +1,32 @@
+{"image": "full/rewards/0591d1b0c8beff4038.png", "domain": "rewards", "expected": "Nidus Prime 头部神经光元 蓝图", "predicted": "Nidus Prime头部神经 光元蓝图", "bbox": [965, 546, 1282, 611], "ms": 0}
+{"image": "full/rewards/cfbd954fa758972f9c.png", "domain": "rewards", "expected": "Volt Prime 机体 蓝图", "predicted": "Volt Prime机体蓝图", "bbox": [965, 574, 1282, 611], "ms": 0}
+{"image": "full/rewards/24aba6c1f2ca9f8197.png", "domain": "rewards", "expected": "狂鲨 Prime 枪机", "predicted": "狂鲨 Prime枪机", "bbox": [965, 574, 1282, 611], "ms": 0}
+{"image": "full/rewards/e1e56b3b2a2923903b.png", "domain": "rewards", "expected": "Volt Prime 机体 蓝图", "predicted": "Volt Prime机体蓝图", "bbox": [1288, 574, 1605, 611], "ms": 0}
+{"image": "full/rewards/ee562d718451c03880.png", "domain": "rewards", "expected": "Nyx Prime 头部神经光元 蓝图", "predicted": "Nyx Prime头部神经光 元蓝图", "bbox": [965, 546, 1282, 611], "ms": 0}
+{"image": "full/rewards/016abbfa76d03866a7.png", "domain": "rewards", "expected": "圣英 Prime 枪管", "predicted": "圣英Prime枪管", "bbox": [965, 574, 1282, 611], "ms": 0}
+{"image": "full/rewards/b8f93ad468e01ae291.png", "domain": "rewards", "expected": "狼牙 Prime 刀刃", "predicted": "狼牙Prime刀刃", "bbox": [1288, 574, 1605, 611], "ms": 0}
+{"image": "full/rewards/cc1acef2dc0904b296.png", "domain": "rewards", "expected": "迅发电浆炮 Prime 蓝图", "predicted": "迅发电浆炮Prime蓝 图", "bbox": [803, 546, 1120, 611], "ms": 0}
+{"image": "full/rewards/cc1acef2dc0904b296.png", "domain": "rewards", "expected": "Volt Prime 机体 蓝图", "predicted": "Volt Prime机体蓝图", "bbox": [1449, 574, 1767, 611], "ms": 0}
+{"image": "full/rewards/1e789d8864175a4807.png", "domain": "rewards", "expected": "狼牙 Prime 握柄", "predicted": "狼牙Prime握柄", "bbox": [1449, 574, 1767, 611], "ms": 0}
+{"image": "full/rewards/9aafe1f47dbb3a95a9.png", "domain": "rewards", "expected": "狼牙 Prime 握柄", "predicted": "狼牙Prime握柄", "bbox": [1449, 574, 1767, 611], "ms": 0}
+{"image": "full/rewards/8838fefb3cc39fc8f3.png", "domain": "rewards", "expected": "Protea Prime 机体 蓝图", "predicted": "ProteaPrime机体蓝 图", "bbox": [1126, 546, 1443, 611], "ms": 0}
+{"image": "full/rewards/fa26dd1bd652f57f43.png", "domain": "rewards", "expected": "Mesa Prime 机体 蓝图", "predicted": "Mesa Prime机体蓝图", "bbox": [1449, 574, 1767, 611], "ms": 0}
+{"image": "full/rewards/294dabb35b2c8ae1f2.png", "domain": "rewards", "expected": "Mirage Prime 机体 蓝图", "predicted": "MiragePrime机体蓝 图", "bbox": [1449, 546, 1767, 611], "ms": 0}
+{"image": "full/rewards/542d103b67def63bbf.png", "domain": "rewards", "expected": "沙罗之牙 Prime 刀刃", "predicted": "沙罗之牙Prime刀刃", "bbox": [803, 574, 1120, 611], "ms": 0}
+{"image": "full/rewards/db4f6cdf091e3b999b.png", "domain": "rewards", "expected": "Garuda Prime 蓝图", "predicted": "GarudaPrime蓝图", "bbox": [803, 574, 1120, 611], "ms": 0}
+{"image": "full/rewards/5375f42fe4d30f5245.png", "domain": "rewards", "expected": "西诺斯 Prime 上弓臂", "predicted": "西诺斯Prime上弓臂", "bbox": [844, 401, 1083, 430], "ms": 0}
+{"image": "full/rewards/0e6bb5bbab97486de7.png", "domain": "rewards", "expected": "西诺斯 Prime 上弓臂", "predicted": "西诺斯Prime上弓臂", "bbox": [601, 401, 841, 430], "ms": 0}
+{"image": "full/rewards/fcc4f4c62f5b795db3.png", "domain": "rewards", "expected": "降灵追猎者 Prime 蓝图", "predicted": "降灵追猎煮Prime蓝 图", "bbox": [1086, 381, 1326, 430], "ms": 0}
+{"image": "full/rewards/b5f3d34dc777b0e255.png", "domain": "rewards", "expected": "Lavos Prime 蓝图", "predicted": "Lavos Prime蓝图", "bbox": [641, 574, 959, 611], "ms": 0}
+{"image": "full/rewards/f4955c7b316bd4b5b8.png", "domain": "rewards", "expected": "狂鲨 Prime 枪机", "predicted": "狂鲨 Prime枪机", "bbox": [641, 574, 959, 611], "ms": 0}
+{"image": "full/rewards/f4955c7b316bd4b5b8.png", "domain": "rewards", "expected": "麦格努斯 Prime 蓝图", "predicted": "麦格努斯Prime 蓝图", "bbox": [1288, 574, 1605, 611], "ms": 0}
+{"image": "full/rewards/04b8ba193bcca3a047.png", "domain": "rewards", "expected": "Voruna Prime 系统 蓝图", "predicted": "Voruna Prime系统蓝 图", "bbox": [1611, 546, 1928, 611], "ms": 0}
+{"image": "full/rewards/66441830bd54527c18.png", "domain": "rewards", "expected": "野猪 Prime 枪管", "predicted": "野猪 Prime枪管", "bbox": [1611, 574, 1928, 611], "ms": 0}
+{"image": "full/rewards/e50f977f964301f02f.png", "domain": "rewards", "expected": "西诺斯 Prime 下弓臂", "predicted": "西诺斯 Prime下弓臂", "bbox": [1288, 574, 1605, 611], "ms": 0}
+{"image": "full/rewards/a7d374072664e68bf8.png", "domain": "rewards", "expected": "Atlas Prime 机体 蓝图", "predicted": "Atlas Prime机体蓝图", "bbox": [1611, 574, 1928, 611], "ms": 0}
+{"image": "full/rewards/ded6d036100d18455d.png", "domain": "rewards", "expected": "圣英 Prime 枪管", "predicted": "圣英Prime枪管", "bbox": [1611, 574, 1928, 611], "ms": 0}
+{"image": "full/rewards/42f24ccc3ea170364b.png", "domain": "rewards", "expected": "西诺斯 Prime 上弓臂", "predicted": "西诺斯 Prime上弓臂", "bbox": [1288, 574, 1605, 611], "ms": 0}
+{"image": "full/rewards/74692732fa7f772fea.png", "domain": "rewards", "expected": "双簧管 Prime 枪管", "predicted": "双簧管 Prime枪管", "bbox": [965, 574, 1282, 611], "ms": 0}
+{"image": "full/rewards/b2f1a8eacf5fd57aee.png", "domain": "rewards", "expected": "狼牙 Prime 握柄", "predicted": "狼牙Prime握柄", "bbox": [641, 574, 959, 611], "ms": 0}
+{"image": "full/rewards/631157ade55520e442.png", "domain": "rewards", "expected": "狼牙 Prime 握柄", "predicted": "狼牙Prime握柄", "bbox": [641, 574, 959, 611], "ms": 0}
+{"image": "full/rewards/7b445aad1f510f1711.png", "domain": "rewards", "expected": "旋刃飞刀 Prime 蓝图", "predicted": "旋刃飞刀Prime蓝图", "bbox": [723, 401, 962, 430], "ms": 0}

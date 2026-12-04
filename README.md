@@ -75,9 +75,20 @@ python web/server.py
 
 通用模型经常省略 `Prime` 与中文之间的空格，因此严格匹配与去空白匹配差距较大。这里把两者一起公开；**主指标对两个模型应用相同的去空白规则**，保留大小写、数字和标点，不使用物品词典纠错。
 
-### 完整截图：检测 → 裁剪 → 识别
+### 场景测试：检测 → 裁剪 → 识别
 
-输入 65 张原图，统计已标注的 43 条紫卡文字、32 个奖励名称、68 个仓库名称。主表对两个模型都使用同一套 1.1 倍识别上下文参数；默认检测框裁剪的消融对照移至 [附录](docs/COMPARISON.md)，与已经移除的两条损坏识别样本分别记录。
+紫卡和仓库保持原输入；遗物奖励按示例的固定相对位置截取奖励文字条，再送入 OCR。这个裁剪只在评测内存中进行，数据集图片、标签、划分和下载包均未改动。两个模型使用相同区域与 1.1 倍识别上下文。
+
+**实际 OCR 输入分辨率（宽×高）：**
+
+| 场景 | 原图分辨率 | 实际送入 OCR 的图片 | 图片数 |
+| --- | --- | --- | ---: |
+| 紫卡 | 352×489 | 352×489 | 5 |
+| 遗物奖励 | 2560×1440 | **1306×102** 奖励条 | 26 |
+| 遗物奖励 | 1920×1009 | **980×71** 奖励条 | 4 |
+| 仓库 | 1920×1009 | 1920×1009 整屏 | 30 |
+
+奖励区域固定为相对坐标 `(0.245, 0.36, 0.755, 0.43)`，在示例范围外预留少量边缘，保持原生像素，不缩放或重绘。30张奖励截图包含2人7张、3人11张、4人12张。准确率仍统计原有43条紫卡文字、32个奖励名称、68个仓库名称，未增加或改写标注；默认框裁剪对照保留在 [附录](docs/COMPARISON.md)。
 
 | 场景 | 通用 PP-OCRv6 tiny | Warframe-PPOCR |
 | --- | ---: | ---: |
@@ -89,13 +100,24 @@ python web/server.py
 
 ### 完整管线延时：中位数 / P95
 
-每张完整图重复 3 次，共 195 次请求 / 方案。计时从内存图片进入 OCR 到结果返回，不包含磁盘解码、HTTP 上传和网页绘制。
+每个场景输入重复3次：奖励为90次固定区域请求，紫卡15次、仓库90次保持原图口径。计时从已经截好的内存图片进入OCR到结果返回，不含截屏、文件解码、ROI切片、HTTP上传和网页绘制。紫卡/仓库沿用原记录，奖励使用新固定区域实测，原整屏奖励耗时移至历史附录。
 
 | 场景 | 通用 PP-OCRv6 tiny | Warframe-PPOCR |
 | --- | ---: | ---: |
 | 紫卡 | 54.1 / 58.0 ms | 51.9 / 72.0 ms |
-| 遗物奖励 | 506.0 / 547.8 ms | 493.0 / 549.0 ms |
+| 遗物奖励（固定区域） | 57.8 / 80.1 ms | 56.6 / 77.0 ms |
 | 仓库 | 486.3 / 549.3 ms | 462.9 / 541.0 ms |
+
+四人奖励子集（12张、36次）：本项目中位延时 **64.4 ms**，P95 **87.5 ms**。奖励全体的原有32个留出名称仍为32/32。短条图片会由RapidOCR内部补边并对齐；实际检测张量尺寸及逐图记录见 [奖励区域评测](docs/REWARD_REGION_BENCHMARK.md)。
+
+按相同区域运行：
+
+```bash
+python ocr.py examples/relic-rewards.png --scene rewards --players 4 --crop-scale 1.1
+python scripts/benchmark_reward_region.py --threads 4 --repeats 3
+```
+
+`rewards` 模式用于完整截图；已经截好的奖励条直接使用默认 `full` 模式即可。`rewards` 模式只将奖励条送入模型，并把识别框映射回原截图坐标；四个奖励按列分别输出。网页默认仍处理拖入的整张图片，想体验这一口径可先裁出奖励条再拖入。
 
 已确认的两条截字/遮挡识别样本及其对应检测训练ROI已从实际文件、标签和发布包中移除，两个模型使用同一份清理后的数据。排除清单见 [exclusions.json](datasets/exclusions.json)，原始取证图见 [核验报告](docs/DATA_REVIEW.md)。
 
@@ -143,9 +165,11 @@ python scripts/train.py --paddle-root /path/to/PaddleOCR --task det
 ```bash
 python scripts/download_benchmark.py
 python scripts/compare_models.py --threads 4 --repeats 3
+python scripts/benchmark_reward_region.py --threads 4 --repeats 3
+python scripts/render_comparison.py
 ```
 
-只测试本项目：`python scripts/benchmark.py --crop-scale 1.1 --output local/my-benchmark`。对照脚本自动下载并核验通用 tiny 权重，依次运行两组权重 × 两种裁剪上下文，保存每张图的文字、坐标和耗时。图表可用 `python scripts/render_comparison.py` 重建。
+整图历史基线仍可用 `python scripts/benchmark.py --crop-scale 1.1 --output local/my-benchmark`；当前奖励速度使用独立的固定区域脚本。对照脚本自动下载并核验通用 tiny 权重，依次运行两组权重 × 两种裁剪上下文，保存每张图的文字、坐标和耗时。图表可用 `python scripts/render_comparison.py` 重建。
 
 ## 许可与致谢
 

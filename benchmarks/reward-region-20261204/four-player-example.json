@@ -1,0 +1,30 @@
+{
+  "source": "players_4/000001.png",
+  "source_size": [
+    2560,
+    1440
+  ],
+  "crop_box": [
+    627,
+    518,
+    1933,
+    620
+  ],
+  "input_size": [
+    1306,
+    102
+  ],
+  "detector_tensor": [
+    1,
+    3,
+    320,
+    1312
+  ],
+  "four_rewards": [
+    "Sevagoth Prime 系统 蓝图",
+    "祸根 Prime 刀刃",
+    "迦伦提恩 Prime 刀刃",
+    "伯斯顿 Prime 枪托"
+  ],
+  "used_for_benchmark_accuracy": false
+}
